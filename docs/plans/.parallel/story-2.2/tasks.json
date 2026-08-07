@@ -1,0 +1,92 @@
+{
+  "story_id": "2.2",
+  "decomposable": false,
+  "components": [
+    {
+      "id": "a",
+      "title": "Color wheel base selection UI (atomic)",
+      "files": [
+        "package.json",
+        "package-lock.json",
+        "src/ui/ColorWheelBlock.tsx",
+        "src/ui/ColorPalette.tsx",
+        "src/index.ts"
+      ],
+      "test_files": [
+        "src/ui/ColorWheelBlock.test.tsx",
+        "src/ui/ColorPalette.test.tsx"
+      ],
+      "acceptance": [
+        "`package.json` lists `react-colorful` in `dependencies` (not peer)",
+        "`ColorWheelBlock` uses `HexColorPicker` from react-colorful",
+        "`ColorPalette` maintains base `Color` state updated on wheel change",
+        "Visible hex readout always matches state and matches `/^#[0-9A-Fa-f]{6}$/` (normalized)",
+        "Invalid `defaultHex` coerces without throw to UI",
+        "Component test: change handler / rerender shows updated hex (fireEvent or user-event)",
+        "Layout: wheel above swatch-bar slot",
+        "Domain still has no React imports",
+        "The demo shows an interactive color wheel (not just the stub text)",
+        "Changing the wheel updates a visible base hex value in `#RRGGBB` form",
+        "Every selection yields a valid six-digit hex with `#`",
+        "An invalid starting hex from configuration does not crash the page; a safe default appears",
+        "The wheel sits in the upper part of the component (space remains below for the future swatch bar)",
+        "No login required",
+        "Harmony modes, palette size controls, and named swatches are not required yet"
+      ],
+      "reference_requirements": [
+        "[docs/requirements.md SC-1] User can select a base color from a color wheel; interaction produces a valid hex base color; 100% of selections yield `#RRGGBB`.",
+        "[docs/requirements.md FC-4] Invalid hex output is unacceptable — displayed values must be valid `#RRGGBB`; coerce/ignore invalid paths so UI never shows non-hex.",
+        "[docs/requirements.md Roles] Permission `palette:select-base` — wheel always interactive in MVP; no auth gate; single actor User.",
+        "[docs/requirements.md Quality Gates] Unit/component coverage ≥85% on touched packages; ESLint clean.",
+        "[00-system-architecture] react-colorful locked as color wheel; HexColorPicker for base color selection.",
+        "[00-system-architecture ColorPalette] Orchestrates UI state; layout wheel above bar; props include optional `defaultHex`.",
+        "[00-system-architecture Data flow] User changes wheel → base hex updates (palette regeneration later stories).",
+        "[00-system-architecture Traceability SC-1] Covered by ColorPalette + react-colorful.",
+        "[01-patterns §1.1] UI may import domain; domain must never import React/DOM — ColorPalette imports Color.fromHex; domain stays pure.",
+        "[01-patterns §1.5] react-colorful is a runtime `dependencies` entry (not peerDependency).",
+        "[01-patterns §2 Feature composites] ColorPalette wires wheel; ColorWheelBlock is feature UI under `src/ui/` (not a shared primitive catalogue item for this story).",
+        "[01-patterns §6 Boundary Map] Main component `src/ui/ColorPalette.tsx`; public exports `src/index.ts`; package.json shared; ColorPalette is composition root — keep thin.",
+        "[01-patterns §6 Shared] package.json / lock, src/index.ts, ColorPalette.tsx are cross-concern — owned here because story is atomic.",
+        "[01-patterns §7] Hex outputs always `#RRGGBB`; swatch bar remains below color wheel; no React in domain; coverage ≥85%.",
+        "[ui-ux-spec design_tokens] Colors primary `#0D9488`, surface `#FFFFFF`, background `#FAFAFA`, text `#212121`, text_muted `#757575`, border `#E0E0E0`; spacing 24–32px padding; 16px gap wheel↔hex; typography 16px base; hex mono or 14px medium.",
+        "[ui-ux-spec loading] spinner only if >100ms — prefer instant wheel/readout (no spinner for this story).",
+        "[ui-ux-spec layout] color_palette stack `[wheel, controls, swatch_bar]`; this story: wheel + hex readout + empty swatch-bar slot; controls deferred.",
+        "[ui-ux-spec component_map] wheel: ColorWheelBlock.react-colorful; layout_contract wheel_above_swatch_bar.",
+        "[Story Step 1] `npm install react-colorful` — add to dependencies; commit lockfile.",
+        "[Story Step 2] Create `src/ui/ColorWheelBlock.tsx`: HexColorPicker; Props `{ hex: string; onChange: (hex: string) => void }`; wrap in `data-testid=\"color-wheel-block\"`; prefer not exporting from public barrel.",
+        "[Story Step 3] Upgrade `ColorPalette.tsx`: initialColor via Color.fromHex try/catch → `#FF0000`; useState base Color; ColorWheelBlock + `data-testid=\"base-hex\"` readout + `data-testid=\"swatch-bar-slot\"`; onChange parse via Color.fromHex, ignore invalid transient.",
+        "[Story Step 4] Keep `src/index.ts` exporting ColorPalette (+ props type); do not export ColorWheelBlock unless required.",
+        "[Story Step 5] Component tests: default hex shown; invalid defaultHex coerces to `#FF0000`; change handler/rerender updates hex (mock picker if needed).",
+        "[Story Step 6] Manually verify demo: drag wheel → hex changes; swatch-bar slot below wheel; react-colorful in package.json dependencies.",
+        "[Story System responses] defaultHex `#336699` → readout `#336699`; onChange `#00FF00` → update; repeat same color idempotent; defaultHex `nope` → coerce `#FF0000`; empty/invalid picker hex → ignore keep previous.",
+        "[Story QA] After interaction hex matches `/^#[0-9A-F]{6}$/` or lowercase policy from 2.1; wheel present; invalid default no white-screen; no multi-swatch/clipboard/harmony labels.",
+        "[Story OUT] Do NOT implement size/harmony controls (3.2), harmony generation UI, SwatchBar names (4.2), copy/toast (5.1), or Pantone features.",
+        "[Story Prerequisites] Relies on 1.1 stub ColorPalette + demo and 2.1 Color.fromHex — import domain Color/DomainError; do not reimplement Color.",
+        "[Context 1.1] Replace stub placeholder with real wheel; preserve public ColorPalette export and demo mount path.",
+        "[Context 2.1] Use Color.fromHex / toHex normalization from domain; UI coerces invalid defaults instead of throwing to the page."
+      ],
+      "patterns": [
+        "UI → domain import OK; ColorPalette stays thin orchestration (01-patterns §1.1 / story Patterns)",
+        "Composition root: ColorPalette wires ColorWheelBlock + hex readout + swatch-bar slot (01-patterns §6)",
+        "Presentational ColorWheelBlock: hex + onChange only; no Color VO inside the wheel wrapper (story Step 2)",
+        "Safe default coerce: try/catch Color.fromHex → `#FF0000`; silent (no toast) per architecture (story Design Tokens / System responses)",
+        "react-colorful in dependencies not peers (01-patterns §1.5)",
+        "Vitest + Testing Library AAA for ColorPalette/ColorWheelBlock component tests (01-patterns §4.1)",
+        "Layout contract: wheel above swatch-bar slot (ui-ux-spec / SC-4 precursor)",
+        "Domain purity: never add React imports to src/domain/** (01-patterns §7)"
+      ],
+      "context_files": [
+        "docs/requirements.md",
+        "docs/architecture/design/00-system-architecture-greenfield.md",
+        "docs/architecture/design/01-patterns-and-standards-greenfield.md",
+        "docs/ui-ux/ui-ux-spec.md",
+        "docs/plans/stories/epic-1-story-1.1-Demo-walking-skeleton-with-stub-ColorPalette.md",
+        "docs/plans/stories/epic-2-story-2.1-Color-and-PaletteSize-domain.md",
+        "src/domain/color.ts",
+        "demo/App.tsx"
+      ]
+    }
+  ],
+  "reserved_for_integrator": [],
+  "reason_if_atomic": "Only ColorWheelBlock has a disjoint unit-testable file set; ColorPalette (composition root), package.json (react-colorful), and src/index.ts are shared/orchestration — cannot form a second independently parallelizable component with a disjoint file set."
+}

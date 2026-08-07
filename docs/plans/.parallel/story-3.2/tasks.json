@@ -1,0 +1,147 @@
+{
+  "story_id": "3.2",
+  "decomposable": true,
+  "components": [
+    {
+      "id": "a",
+      "title": "SegmentedControl primitive",
+      "files": ["src/ui/primitives/SegmentedControl.tsx"],
+      "test_files": ["src/ui/primitives/SegmentedControl.test.tsx"],
+      "acceptance": [
+        "`SegmentedControl` in `src/ui/primitives/`"
+      ],
+      "reference_requirements": [
+        "[Story Step 1] Implement SegmentedControl (options, value, onChange, aria). Reusable primitive; no domain/harmony/size business logic.",
+        "[Story Description] Add reusable SegmentedControl primitive (no domain logic).",
+        "[Story Design Tokens] Selected: bg `#0D9488` text `#FFFFFF`; unselected: bg `#FFFFFF` text `#212121`; border `#E0E0E0`; min segment height 32px; Lucide not required on segments; spacing 8px base.",
+        "[Story Quality] a11y: segments keyboard-focusable; ESLint 0; coverage ≥85% on SegmentedControl.tsx.",
+        "[Story User AC — No login required] No auth UI in this primitive.",
+        "[Story OUT] Do NOT implement SizeControl, HarmonyControl, PalettePreview, ColorPalette, Named SwatchBar (4.2), copy/toast (5.1), or extra harmony modes.",
+        "[docs/requirements.md NFR Accessibility] Interactive controls operable by keyboard where practical.",
+        "[docs/requirements.md Auth / Explicit Scope OUT] No user accounts/login.",
+        "[ui-ux-spec design_tokens] primary `#0D9488`, surface `#FFFFFF`, text `#212121`, border `#E0E0E0`; touch_targets.desktop_min 32px; density low.",
+        "[ui-ux-spec controls] full_width_segmented; a11y: focus_states, keyboard_nav, aria_labels required, WCAG_AA.",
+        "[ui-ux-spec ux_logic] validation on_change_discrete_controls — controlled value/onChange.",
+        "[01-patterns §2] SegmentedControl at `src/ui/primitives/SegmentedControl.tsx` — Size (2–5) or mode selector chrome; NOT allowed: knowing color theory.",
+        "[01-patterns §1.2] PascalCase SegmentedControl.tsx; co-located SegmentedControl.test.tsx.",
+        "[01-patterns §4.2] Vitest + Testing Library AAA: onChange fires on select; keyboard focus works.",
+        "[01-patterns §6] Own only this primitive file (+ test). Do not edit controls/, ColorPalette.tsx, PalettePreview.tsx, or index.ts.",
+        "[Sibling contract] Export SegmentedControl (+ props). Suggested Props: `{ options: { value: string; label: string }[]; value: string; onChange: (value: string) => void; 'aria-label'?: string; className?: string }`.",
+        "[INTEGRATOR — reserved ColorPalette.tsx] Will compose this primitive via Size/Harmony wrappers; you do not wire ColorPalette."
+      ],
+      "patterns": [
+        "Primitive catalogue: presentational SegmentedControl only — no color theory (01-patterns §2)",
+        "Tokens: selected `#0D9488`/`#FFFFFF`; unselected `#FFFFFF`/`#212121`; border `#E0E0E0`; min-height 32px",
+        "a11y: keyboard-focusable + aria-label (ui-ux-spec)",
+        "Controlled options/value/onChange; on_change_discrete_controls",
+        "Vitest+RTL AAA co-located SegmentedControl.test.tsx"
+      ],
+      "context_files": [
+        "src/ui/ColorPalette.tsx",
+        "src/ui/ColorWheelBlock.tsx"
+      ]
+    },
+    {
+      "id": "b",
+      "title": "SizeControl and HarmonyControl wrappers",
+      "files": [
+        "src/ui/controls/SizeControl.tsx",
+        "src/ui/controls/HarmonyControl.tsx"
+      ],
+      "test_files": [
+        "src/ui/controls/SizeControl.test.tsx",
+        "src/ui/controls/HarmonyControl.test.tsx"
+      ],
+      "acceptance": [
+        "Size + Harmony controls use the primitive"
+      ],
+      "reference_requirements": [
+        "[Story Step 2] Implement SizeControl / HarmonyControl wrappers over SegmentedControl.",
+        "[Story Description] SizeControl options `[2,3,4,5]`; HarmonyControl options for three modes with human labels.",
+        "[Story User AC] Controls exist to pick size 2, 3, 4, or 5; Controls exist to pick complementary, analogous, or triadic; No login required.",
+        "[Story RBAC] palette:set-size → SizeControl always shown; palette:set-harmony → HarmonyControl always shown; single actor; no auth.",
+        "[Story System] Select size 4 → onChange(4); select complementary → onChange('complementary'); repeat same size idempotent; never offer illegal sizes/modes.",
+        "[Story Design Tokens] Control gap 16px; labels 14–16px; full width of ~560px column when composed; primary styling via SegmentedControl.",
+        "[Story Quality/OUT] ESLint 0; coverage on control files; do NOT wire ColorPalette; no SwatchBar/copy/toast/extra modes.",
+        "[docs/requirements.md SC-2] UI exposes size options for 2, 3, 4, and 5.",
+        "[docs/requirements.md SC-3] User can choose complementary, analogous, triadic.",
+        "[docs/requirements.md Feature Palette Size] UI exposes 2–5; illegal sizes not offered.",
+        "[docs/requirements.md Feature Harmony Mode Selection] Select among documented modes (min three).",
+        "[docs/requirements.md Roles] palette:set-size, palette:set-harmony always allowed; unauthenticated User.",
+        "[docs/requirements.md NFR Accessibility] Basic keyboard access to size/mode — aria-labels e.g. 'Palette size', 'Harmony mode'.",
+        "[ui-ux-spec component_map] forms: SizeSegmentedControl, HarmonySegmentedControl → SizeControl + HarmonyControl.",
+        "[ui-ux-spec] controls full_width_segmented; primary `#0D9488`; low density; content max_width_centered_560.",
+        "[01-patterns §2] Controls wrappers under `src/ui/controls/` bind size/harmony to state (not primitives/).",
+        "[01-patterns §3.6] HarmonyMode `'complementary'|'analogous'|'triadic'`; size `2|3|4|5`.",
+        "[01-patterns §3.1] Import HarmonyMode from `src/domain/harmony` for typing — do not reimplement strategies.",
+        "[01-patterns §6] Own only `src/ui/controls/**`. Do not edit ColorPalette, SegmentedControl, PalettePreview, index.ts.",
+        "[Prerequisite 3.1] Mode values must match HarmonyMode from story 3.1.",
+        "[Sibling SegmentedControl] Import `../primitives/SegmentedControl`. If missing in parallel, code against props `{ options, value, onChange, 'aria-label'? }`; mock in unit tests if needed.",
+        "[Sibling export] Export SizeControl + HarmonyControl for integrator.",
+        "[INTEGRATOR — reserved] ColorPalette holds size/harmony state and defaults; you only provide controlled wrappers."
+      ],
+      "patterns": [
+        "Feature controls wrap SegmentedControl (01-patterns §2)",
+        "SizeControl: [2,3,4,5] only",
+        "HarmonyControl: complementary|analogous|triadic + human labels; HarmonyMode type",
+        "Controlled value/onChange; always shown (no auth)",
+        "Vitest+RTL AAA; mock SegmentedControl if needed",
+        "No harmony math in controls"
+      ],
+      "context_files": [
+        "src/domain/harmony/types.ts",
+        "src/ui/ColorPalette.tsx"
+      ]
+    },
+    {
+      "id": "c",
+      "title": "PalettePreview presentational list",
+      "files": ["src/ui/PalettePreview.tsx"],
+      "test_files": ["src/ui/PalettePreview.test.tsx"],
+      "acceptance": [
+        "For each size 2–5, preview length matches"
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] Own presentational preview: render exactly `colors.length` items with `data-testid=\"palette-preview-item\"`. Prove length matching in unit tests by passing arrays of length 2–5. End-to-end size→generatePalette→preview wiring + ColorPalette RTL tests are INTEGRATOR (reserved ColorPalette.tsx / ColorPalette.test.tsx).",
+        "[Story Step 3] Implement PalettePreview listing `colors.map(c => c.toHex())` with `data-testid=\"palette-preview-item\"`.",
+        "[Story Description] PalettePreview shows simple swatches or hex list (names optional — SwatchBar is 4.2).",
+        "[Story User AC] Changing size shows exactly that many preview colors (you render N items for N colors); Preview sits below wheel/controls above reserved swatch-bar (layout is INTEGRATOR); No login required.",
+        "[Story RBAC] palette:view → PalettePreview always shown.",
+        "[Story QA] DOM/testids show exactly N preview items; CSS names not required (4.2); no clipboard.",
+        "[Story Design Tokens] Hex 14px; text `#212121`; low-density spacing.",
+        "[Story OUT] ❌ Named SwatchBar (4.2); ❌ Copy/toast (5.1).",
+        "[docs/requirements.md SC-2 / FC-1] Size N must show exactly N items — one item per color; do not drop/filter.",
+        "[docs/requirements.md SC-4 precursor] Swatch/preview under wheel — layout order INTEGRATOR; you provide the preview block only.",
+        "[docs/requirements.md Roles] palette:view always; no auth.",
+        "[ui-ux-spec] Interim preview between controls and swatch_bar slot; typography ~14px hex.",
+        "[01-patterns §1.1] May import Color for toHex(); domain must not import React.",
+        "[01-patterns §4.2] PalettePreview.test.tsx: N Colors → N palette-preview-item; hex text visible.",
+        "[01-patterns §6] Own only PalettePreview.tsx (+ test).",
+        "[01-patterns §7] Hex via Color.toHex() valid `#RRGGBB`; coverage ≥85%.",
+        "[Prerequisite 2.1] Use Color.toHex(); do not call generatePalette here.",
+        "[Sibling props] Prefer `{ colors: Color[] }`.",
+        "[INTEGRATOR — reserved ColorPalette.tsx + ColorPalette.test.tsx owns these Agent ACs verbatim — do not edit those files]: Mode changes regenerate without remounting wheel; Wheel changes regenerate preview; Defaults from props: `defaultSize`, `defaultHarmony`; Component tests cover size=3 → 3 items; mode switch calls generation path; Layout order: wheel → controls → preview → swatch-bar slot.",
+        "[INTEGRATOR Step 4] Wire: `const colors = useMemo(() => generatePalette(base.toHex(), harmony, size), [base, harmony, size]);` useEffect `onPaletteChange?.(colors.map((c, index) => ({ hex: c.toHex(), name: '', index })))`.",
+        "[INTEGRATOR Step 5] RTL: click size 2 → 2 preview items; size 3 → 3; mode switch; wheel change; preserve ColorWheelBlock (no remount).",
+        "[INTEGRATOR refs] docs/requirements.md SC-2/SC-3/FC-1/FC-5; Feature Color Wheel base change regenerates with active mode+size; 01-patterns §3.6 onPaletteChange SwatchDto; §3.3 DomainError → keep prior or muted inline, no crash; §3.7 defaults size 5 / analogous; §6 ColorPalette thin composition root; Context 2.2 preserve wheel/hex/coerce/swatch-bar-slot; Context 3.1 call generatePalette only."
+      ],
+      "patterns": [
+        "Presentational map colors→hex; data-testid=\"palette-preview-item\" (story Step 3)",
+        "No naming/copy — temporary preview before SwatchBar 4.2",
+        "Import Color.toHex only — no generatePalette inside preview",
+        "Vitest+RTL: N colors → N testids",
+        "palette:view always shown — no auth UI"
+      ],
+      "context_files": [
+        "src/domain/color.ts",
+        "src/ui/ColorPalette.tsx",
+        "src/application/generate-palette.ts"
+      ]
+    }
+  ],
+  "reserved_for_integrator": [
+    "src/ui/ColorPalette.tsx",
+    "src/ui/ColorPalette.test.tsx"
+  ],
+  "reason_if_atomic": null
+}

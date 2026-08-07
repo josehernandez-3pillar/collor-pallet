@@ -1,0 +1,99 @@
+{
+  "story_id": "2.1",
+  "decomposable": true,
+  "components": [
+    {
+      "id": "a",
+      "title": "Color value object + DomainError",
+      "files": ["src/domain/color.ts"],
+      "test_files": ["src/domain/color.test.ts"],
+      "acceptance": [
+        "`Color.fromHex(input: string): Color` validates `/^#[0-9A-Fa-f]{6}$/` after trim (define shorthand policy in tests)",
+        "`color.toHex()` returns normalized `#RRGGBB`",
+        "`color.toRgb()` returns `{ r,g,b }` 0–255 integers",
+        "`color.toHsl()` returns `{ h,s,l }` with documented ranges (e.g. h 0–360, s/l 0–1 or 0–100 — lock in tests)",
+        "`Color.equals` or structural equality works for same normalized hex",
+        "Invalid inputs throw `DomainError` (or subclass) with message including the bad value",
+        "Unit tests ≥85% on these domain files; all listed behaviors asserted",
+        "No React imports in domain files"
+      ],
+      "reference_requirements": [
+        "[docs/requirements.md SC-1] Interaction/domain must produce valid `#RRGGBB` — Color.fromHex/toHex are the domain guarantee that base/hex values are always `#RRGGBB`.",
+        "[docs/requirements.md FC-4] Invalid hex is unacceptable — never silently accept or emit non-`#RRGGBB`; reject with DomainError.",
+        "[docs/requirements.md Quality Gates] Unit test coverage ≥85% on touched packages — meet ≥85% on src/domain/color.ts.",
+        "[00-system-architecture Color VO] Parse/format hex; convert RGB ↔ HSL; equality/validation; hex must match `#RRGGBB` (normalize uppercase or lowercase consistently — pick one and lock in tests).",
+        "[00-system-architecture Entities] Color fields hex, rgb, hsl; Hex must match `#RRGGBB` normalized consistently.",
+        "[00-system-architecture Technology] Custom pure TypeScript (HSL/HSV + hex); no heavy color libs; domain dependency-free.",
+        "[01-patterns §1.1] domain/ is pure TS — no React, no DOM; Color lives at src/domain/color.ts.",
+        "[01-patterns §3.3 DomainError] export class DomainError extends Error { constructor(message); this.name='DomainError' }; throw DomainError(`Invalid hex: ${input}`) on bad hex; do not swallow or return null.",
+        "[01-patterns §4.1 Vitest AAA] Co-locate color.test.ts; describe('Color'); Arrange→Act→Assert; strong assertions (not toBeTruthy).",
+        "[01-patterns §6 Boundary Map] You own Color value object / hex-RGB-HSL → src/domain/color.ts (+ color.test.ts).",
+        "[01-patterns §7 Quality] Domain modules import no React/DOM; Hex outputs always valid `#RRGGBB`; coverage ≥85%.",
+        "[01-patterns §8] Value Object pattern for Color.",
+        "[dependency-graph.yml 2.1] files_touched include src/domain/color.ts and color.test.ts; requires 1.0 (Vitest available).",
+        "[Story Description] Zero React/DOM imports; Color parses/validates `#RRGGBB`; exposes toHex(), toRgb(), toHsl(), equality; store normalized uppercase OR lowercase consistently (document in code comment; tests lock it); provide rgbToHsl/hslToRgb sufficient for later harmony hue rotation (HSL).",
+        "[Story Step 1] Implement DomainError + Color in src/domain/color.ts per story sketch: private ctor(hex, rgb); fromHex trim then /^#[0-9A-Fa-f]{6}$/ else DomainError(`Invalid hex: ${input}`); normalize to UPPERCASE `#RRGGBB`; parse RGB ints; toHex/toRgb(copy)/toHsl via rgbToHsl; equals compares hex. HSL ranges: h in [0,360), s/l in [0,1]. Also export rgbToHsl and hslToRgb helpers (or private module functions used by toHsl) for harmony readiness.",
+        "[Story System responses] Color.fromHex('#336699') → Color; toHex normalized; repeat fromHex same hex → equals; fromHex('336699') / fromHex('#fff') / garbage → DomainError; fromHex(' #AABBCC ') → prefer trim then validate (accept); lock in tests. Shorthand `#abc` / `#fff`: REJECT (MVP full `#RRGGBB` only) — lock in tests.",
+        "[Story Tests] Cover happy path, case normalization (#aabbcc → #AABBCC), invalid hex throws DomainError, HSL round-trip sanity (e.g. pure red #FF0000), trim policy, shorthand rejection.",
+        "[Story Step 3 — color tests] Write color.test.ts covering happy path, normalization, invalid inputs, HSL round-trip sanity (e.g. pure red).",
+        "[Story Step 4 — color scope] Run vitest on your suite; confirm coverage on color.ts ≥85% (integrator confirms combined domain coverage).",
+        "[Story Quality] ESLint clean for your files; React-free; your unit tests pass; coverage ≥85% on color.ts.",
+        "[Story OUT] Do NOT add React components, harmony strategies, CSS naming, clipboard, or src/ui/**."
+      ],
+      "patterns": [
+        "Value Object: class Color with private constructor + static fromHex factory (01-patterns §8 / arch Color VO)",
+        "DomainError: export class DomainError extends Error; name='DomainError'; message includes bad value (01-patterns §3.3)",
+        "Domain purity: no react/react-dom/DOM imports in color.ts (01-patterns §1.1)",
+        "Vitest AAA: co-located color.test.ts; describe('Color'); strong expects (01-patterns §4.1)",
+        "Logging: domain stays silent — no console in domain (01-patterns §3.4 MVP silent)",
+        "Hex normalize: UPPERCASE `#RRGGBB` per story Step 1 sketch (lock in tests)"
+      ],
+      "context_files": []
+    },
+    {
+      "id": "b",
+      "title": "PaletteSize value object",
+      "files": ["src/domain/palette-size.ts"],
+      "test_files": ["src/domain/palette-size.test.ts"],
+      "acceptance": [
+        "`PaletteSize.from(n)` returns branded/value object; `.value` is 2|3|4|5"
+      ],
+      "reference_requirements": [
+        "[docs/requirements.md SC-2] Palette sizes are only 2, 3, 4, or 5 — PaletteSize.from must accept exactly those integers and reject all others.",
+        "[docs/requirements.md Feature Palette Size (2–5)] Domain constraint underpinning size options: only 2|3|4|5 are valid (UI comes later).",
+        "[docs/requirements.md Quality Gates] Unit test coverage ≥85% — meet ≥85% on src/domain/palette-size.ts.",
+        "[00-system-architecture PaletteSize] Constrains size to 2 | 3 | 4 | 5; reject other values.",
+        "[00-system-architecture Entities] PaletteSize fields 2|3|4|5; Reject other values.",
+        "[01-patterns §1.1] domain/ pure TS — no React/DOM in palette-size.ts.",
+        "[01-patterns §3.3 DomainError] Invalid size throws DomainError (import from ./color); message includes bad value e.g. `Invalid palette size: ${n}`; do not return null.",
+        "[01-patterns §4.1 Vitest AAA] Co-locate palette-size.test.ts; describe('PaletteSize'); Arrange→Act→Assert.",
+        "[01-patterns §6 Boundary Map] You own Palette size validation → src/domain/palette-size.ts (+ palette-size.test.ts).",
+        "[01-patterns §7 Quality] No React/DOM; coverage ≥85% on palette-size.ts.",
+        "[01-patterns §8] Value Object pattern for PaletteSize.",
+        "[dependency-graph.yml 2.1] files_touched include src/domain/palette-size.ts and palette-size.test.ts.",
+        "[Story Description] PaletteSize.from(n) accepts only 2|3|4|5; reuse DomainError from color.ts (do NOT create errors.ts; do NOT redefine DomainError).",
+        "[Story Step 2] Implement PaletteSize in src/domain/palette-size.ts: import { DomainError } from './color'; export type PaletteSizeValue = 2|3|4|5; class with private ctor(readonly value: PaletteSizeValue); static from(n: number): if n is not strictly 2|3|4|5 throw DomainError(`Invalid palette size: ${n}`); else return new PaletteSize(n). Reject floats (e.g. 3.2), 1, 6, 0, negatives.",
+        "[Story System responses] PaletteSize.from(5) → size 5; from(1)|from(6)|from(3.2) → DomainError; sizes 2 and 5 succeed; 1 and 6 fail.",
+        "[Story Agent AC — DomainError for size] Invalid size inputs throw DomainError (or subclass) with message including the bad value — implement throws via imported DomainError; your tests assert toThrow(DomainError).",
+        "[Story Agent AC — No React] No React imports in domain files — palette-size.ts must be React-free.",
+        "[Story Agent AC — coverage] Unit tests ≥85% on these domain files; all listed behaviors asserted — achieve ≥85% on palette-size.ts; assert accept 2..5 and reject out-of-range.",
+        "[Story Tests] describe('PaletteSize'): accepts 2..5 (at least from(3).value===3; also cover 2,4,5); rejects out of range (from(1) throws DomainError).",
+        "[Story Step 3 — palette-size tests] Write palette-size.test.ts covering accept 2..5 and reject out-of-range with DomainError.",
+        "[Story Step 4 — palette-size scope] Run vitest on your suite; confirm coverage on palette-size.ts ≥85% (integrator confirms combined domain coverage).",
+        "[Story Quality] ESLint clean; React-free; unit tests pass; coverage ≥85% on palette-size.ts.",
+        "[Story OUT] Do NOT add React/UI, harmony, naming, clipboard.",
+        "[Sibling contract — DomainError] Component a owns src/domain/color.ts exporting `export class DomainError extends Error { constructor(message: string); name='DomainError' }`. You ONLY import it — never edit color.ts. If color.ts is not yet on disk when you start, wait/retry briefly or implement against the import; do not stub DomainError locally."
+      ],
+      "patterns": [
+        "Value Object: class PaletteSize private ctor + static from (01-patterns §8)",
+        "DomainError: import { DomainError } from './color' — do not redefine (01-patterns §3.3; story prefers colocate in color.ts)",
+        "Domain purity: no react/react-dom/DOM imports (01-patterns §1.1)",
+        "Vitest AAA: co-located palette-size.test.ts; describe('PaletteSize') (01-patterns §4.1)",
+        "Strict membership: n !== 2 && n !== 3 && n !== 4 && n !== 5 → throw (story Step 2 sketch)"
+      ],
+      "context_files": []
+    }
+  ],
+  "reserved_for_integrator": [],
+  "reason_if_atomic": null
+}

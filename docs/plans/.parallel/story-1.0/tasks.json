@@ -1,0 +1,72 @@
+{
+  "story_id": "1.0",
+  "decomposable": false,
+  "components": [
+    {
+      "id": "a",
+      "title": "Root tooling seed (atomic — all shared configs)",
+      "files": [
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vite.config.ts",
+        ".eslintrc.cjs",
+        ".prettierrc",
+        ".gitignore",
+        "README.md"
+      ],
+      "test_files": [],
+      "acceptance": [
+        "`package.json` exists with scripts: at least `dev`, `test`, `build`, `lint` (may no-op or fail until sources exist — prefer configs that don’t crash on empty `src` if possible; otherwise document that `build`/`test` succeed only after 1.1+)",
+        "`react` and `react-dom` are **peerDependencies** (^18); not bundled as hard runtime deps incorrectly",
+        "`tsconfig.json` enables `strict` and resolves `.ts`/`.tsx`",
+        "`vite.config.ts` configured for Vitest (`test` block) and demo root `demo/` (or documented equivalent)",
+        "`tsup.config.ts` targets ESM (and CJS if chosen in architecture) with dts generation; entry `src/index.ts`",
+        "`.eslintrc.cjs` + `.prettierrc` exist; lint command runnable",
+        "`.gitignore` includes `node_modules/`, `dist/`, `coverage/`, `.env*`, `docs/plans/.parallel/`",
+        "`README.md` states project name, one-paragraph purpose, and “status: scaffolding”",
+        "`npm install` completes; `package-lock.json` committed",
+        "No secrets/credentials in any created file",
+        "No `src/ui` or domain implementation beyond what configs require"
+      ],
+      "reference_requirements": [
+        "[docs/requirements.md] Product = React/npm embeddable Color Palette Component MVP; vision: pick base color from wheel, generate 2–5 color harmony palette, swatch bar with CSS name + hex; delivery form React npm package + demo page; no auth/secrets (NFR Security: no hardcoded credentials).",
+        "[docs/requirements.md SC-7 / Feature React-npm Embed] Packaging/toolchain must support consumable React library (peer React); this story only seeds tooling — no UI yet.",
+        "[00-system-architecture ADR-005/006/007] Vite demo + tsup library build; Vitest + Testing Library; single package layout `src/` + `demo/`; TypeScript 5.x; React 18+ as peerDependency.",
+        "[00-system-architecture Technology Stack] Stack to seed: TypeScript, React peer, Vite (demo), tsup (ESM/CJS + types), Vitest, no backend/API.",
+        "[01-patterns §1.1 Project Structure] Root must create package.json, tsconfig.json, tsup.config.ts, vite.config.ts (demo + vitest), README.md; folder layout reserved for later stories (do not create domain/ui src now).",
+        "[01-patterns §1.4] Prettier default; ESLint + @typescript-eslint; prefer single quotes / trailing commas consistent with patterns.",
+        "[01-patterns §1.5 Dependency management] react + react-dom = peerDependencies (also install as devDependencies for local demo/tests); vitest, @testing-library/*, tsup, vite, typescript = devDependencies; no hardcoded secrets; no .env secrets in library.",
+        "[01-patterns §3.7 Configuration] package.json peerDependencies for React version range; no API keys/tokens.",
+        "[01-patterns §6 Shared files] This story OWNS creating shared_files: package.json, package-lock.json, tsconfig.json, tsup.config.ts, vite.config.ts, README.md (+ eslint/prettier/gitignore from story).",
+        "[dependency-graph.yml story 1.0] Wave 1 seed; requires []; enables [1.1, 2.1]; files_touched = all listed root configs; shared_files list includes these paths — create once so later stories modify.",
+        "[implementation-plan Epic 1 / Story 1.0] Objective: Create package.json, TS/Vite/ESLint/Prettier, gitignore, README stub; BUILDID NO-CYCLE; team_size 1.",
+        "[Story Step 1] Initialize package.json: name color-palette-component, version 0.1.0, private true, type module; scripts dev=vite --config vite.config.ts, test=vitest run, test:watch=vitest, build=tsup, lint=eslint . --ext .ts,.tsx; peerDependencies react/react-dom ^18; devDependencies typescript, vite, vitest, jsdom, @testing-library/react, @testing-library/jest-dom, tsup, eslint, prettier, @types/react, @types/react-dom, and react/react-dom for local use; pin exact versions at implement time.",
+        "[Story Step 2] tsconfig.json: strict true, jsx react-jsx, include src and demo; resolve .ts/.tsx.",
+        "[Story Step 3] vite.config.ts: defineConfig from vitest/config; root demo; test.environment jsdom; test.include ../src/**/*.test.ts(x); adjust paths; add @vitejs/plugin-react if used.",
+        "[Story Step 4] tsup.config.ts: entry src/index.ts, format esm+cjs, dts true, splitting false, sourcemap true, clean true, external react/react-dom/react/jsx-runtime (entry file may not exist until 1.1).",
+        "[Story Step 5] .eslintrc.cjs + .prettierrc TypeScript+React friendly; Prettier single quotes / trailing commas.",
+        "[Story Step 6] .gitignore append outside AIRE block if missing: node_modules/, dist/, coverage/, .env, .env.*, docs/plans/.parallel/; preserve existing AIRE-managed ignore block (docs/plans/.parallel/ already present).",
+        "[Story Step 7] README.md: title Color Palette Component; one-paragraph vision from requirements; status Scaffolding (story 1.0); note upcoming demo in 1.1.",
+        "[Story Step 8] npm install → package-lock.json; verify no credential files created.",
+        "[Story Step 9] Smoke npm run lint (allow empty); fix config if binaries missing.",
+        "[Story OUT] Do NOT implement ColorPalette UI/domain, react-colorful, npm publish, backend/API, Storybook, or change SPEC/ framework files.",
+        "[Story Tests] No production unit tests; manual checklist: npm install; test -f package.json/tsconfig/vite/tsup/.eslintrc/.prettierrc; grep docs/plans/.parallel .gitignore; npm run lint; README mentions Color Palette Component; no .env secrets committed; lockfile exists."
+      ],
+      "patterns": [
+        "01-patterns §1.1: single-package root layout — package.json, tsconfig, tsup, vite, README at /",
+        "01-patterns §1.5: react/react-dom peerDeps; tooling in devDependencies; never bundle React into library",
+        "01-patterns §1.4: Prettier + ESLint/@typescript-eslint; single quotes/trailing commas",
+        "01-patterns §3.7 Configuration: peerDeps for React range; no secrets in config",
+        "01-patterns §6 Shared files: package.json/lock, tsconfig, tsup, vite, README are cross-concern — seed once here",
+        "00-arch ADR-005/006: Vite demo + tsup library; Vitest for tests"
+      ],
+      "context_files": [
+        ".gitignore"
+      ]
+    }
+  ],
+  "reserved_for_integrator": [],
+  "reason_if_atomic": "All story files are tightly coupled shared root configs (package.json scripts ↔ vite/tsup/eslint; install↔lockfile) with no disjoint independently unit-testable components."
+}

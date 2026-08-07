@@ -1,0 +1,4 @@
+{
+  "passed": true,
+  "note": "ColorPalette wired with resolveColorName + SwatchBar below controls; PalettePreview dropped; onPaletteChange names filled; Custom fallback on resolve failure; full suite 195/195; coverage 96.78%; lint clean; DoD gates 1–3 passed"
+}

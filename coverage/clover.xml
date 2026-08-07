@@ -1,0 +1,1150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1784569589227" clover="3.2.0">
+  <project timestamp="1784569589227" name="All files">
+    <metrics statements="1027" coveredstatements="997" conditionals="187" coveredconditionals="175" methods="62" coveredmethods="59" elements="1276" coveredelements="1231" complexity="0" loc="1027" ncloc="1027" packages="11" files="28" classes="28"/>
+    <package name="demo">
+      <metrics statements="10" coveredstatements="0" conditionals="2" coveredconditionals="0" methods="2" coveredmethods="0"/>
+      <file name="App.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/demo/App.tsx">
+        <metrics statements="7" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
+        <line num="1" count="0" type="cond" truecount="0" falsecount="1"/>
+        <line num="3" count="0" type="stmt"/>
+        <line num="4" count="0" type="stmt"/>
+        <line num="5" count="0" type="stmt"/>
+        <line num="6" count="0" type="stmt"/>
+        <line num="7" count="0" type="stmt"/>
+        <line num="9" count="0" type="stmt"/>
+      </file>
+      <file name="main.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/demo/main.tsx">
+        <metrics statements="3" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
+        <line num="1" count="0" type="cond" truecount="0" falsecount="1"/>
+        <line num="2" count="0" type="stmt"/>
+        <line num="4" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="src">
+      <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <file name="index.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/index.ts">
+        <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="1" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.application">
+      <metrics statements="20" coveredstatements="20" conditionals="4" coveredconditionals="4" methods="3" coveredmethods="3"/>
+      <file name="copy-hex.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/application/copy-hex.ts">
+        <metrics statements="6" coveredstatements="6" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+        <line num="13" count="10" type="cond" truecount="1" falsecount="0"/>
+        <line num="14" count="10" type="stmt"/>
+        <line num="15" count="10" type="stmt"/>
+        <line num="16" count="10" type="stmt"/>
+        <line num="17" count="10" type="cond" truecount="1" falsecount="0"/>
+        <line num="18" count="8" type="stmt"/>
+      </file>
+      <file name="generate-palette.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/application/generate-palette.ts">
+        <metrics statements="10" coveredstatements="10" conditionals="1" coveredconditionals="1" methods="1" coveredmethods="1"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="15" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="16" count="62" type="stmt"/>
+        <line num="17" count="62" type="stmt"/>
+        <line num="18" count="62" type="stmt"/>
+        <line num="19" count="62" type="stmt"/>
+        <line num="20" count="62" type="stmt"/>
+        <line num="21" count="62" type="stmt"/>
+        <line num="22" count="62" type="stmt"/>
+        <line num="23" count="62" type="stmt"/>
+      </file>
+      <file name="resolve-color-name.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/application/resolve-color-name.ts">
+        <metrics statements="4" coveredstatements="4" conditionals="1" coveredconditionals="1" methods="1" coveredmethods="1"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="8" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="9" count="179" type="stmt"/>
+        <line num="10" count="179" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.application.ports">
+      <metrics statements="0" coveredstatements="0" conditionals="1" coveredconditionals="1" methods="1" coveredmethods="1"/>
+      <file name="clipboard.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/application/ports/clipboard.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="1" coveredconditionals="1" methods="1" coveredmethods="1"/>
+      </file>
+    </package>
+    <package name="src.domain">
+      <metrics statements="95" coveredstatements="95" conditionals="42" coveredconditionals="42" methods="12" coveredmethods="12"/>
+      <file name="color.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/domain/color.ts">
+        <metrics statements="85" coveredstatements="85" conditionals="35" coveredconditionals="35" methods="10" coveredmethods="10"/>
+        <line num="8" count="1" type="stmt"/>
+        <line num="9" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="10" count="32" type="stmt"/>
+        <line num="11" count="32" type="stmt"/>
+        <line num="12" count="32" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="20" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="21" count="253" type="stmt"/>
+        <line num="22" count="253" type="stmt"/>
+        <line num="23" count="253" type="stmt"/>
+        <line num="25" count="253" type="stmt"/>
+        <line num="26" count="253" type="stmt"/>
+        <line num="27" count="253" type="stmt"/>
+        <line num="29" count="253" type="cond" truecount="1" falsecount="0"/>
+        <line num="30" count="23" type="stmt"/>
+        <line num="31" count="23" type="cond" truecount="1" falsecount="0"/>
+        <line num="33" count="230" type="stmt"/>
+        <line num="34" count="253" type="cond" truecount="2" falsecount="0"/>
+        <line num="36" count="253" type="stmt"/>
+        <line num="37" count="253" type="stmt"/>
+        <line num="38" count="253" type="cond" truecount="1" falsecount="0"/>
+        <line num="39" count="80" type="cond" truecount="2" falsecount="0"/>
+        <line num="40" count="80" type="stmt"/>
+        <line num="41" count="253" type="cond" truecount="1" falsecount="0"/>
+        <line num="42" count="17" type="stmt"/>
+        <line num="43" count="17" type="stmt"/>
+        <line num="44" count="253" type="cond" truecount="1" falsecount="0"/>
+        <line num="45" count="133" type="stmt"/>
+        <line num="46" count="133" type="stmt"/>
+        <line num="47" count="253" type="cond" truecount="1" falsecount="0"/>
+        <line num="49" count="230" type="stmt"/>
+        <line num="50" count="230" type="stmt"/>
+        <line num="52" count="843" type="cond" truecount="1" falsecount="0"/>
+        <line num="53" count="843" type="stmt"/>
+        <line num="54" count="843" type="cond" truecount="1" falsecount="0"/>
+        <line num="55" count="843" type="cond" truecount="1" falsecount="0"/>
+        <line num="56" count="843" type="cond" truecount="2" falsecount="0"/>
+        <line num="57" count="843" type="cond" truecount="3" falsecount="0"/>
+        <line num="58" count="843" type="cond" truecount="2" falsecount="0"/>
+        <line num="59" count="308" type="stmt"/>
+        <line num="60" count="308" type="stmt"/>
+        <line num="62" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="63" count="321" type="cond" truecount="1" falsecount="0"/>
+        <line num="64" count="40" type="stmt"/>
+        <line num="65" count="40" type="stmt"/>
+        <line num="66" count="40" type="cond" truecount="1" falsecount="0"/>
+        <line num="68" count="281" type="stmt"/>
+        <line num="69" count="321" type="cond" truecount="2" falsecount="0"/>
+        <line num="70" count="321" type="stmt"/>
+        <line num="72" count="321" type="stmt"/>
+        <line num="73" count="321" type="stmt"/>
+        <line num="74" count="321" type="stmt"/>
+        <line num="75" count="321" type="stmt"/>
+        <line num="76" count="321" type="stmt"/>
+        <line num="77" count="321" type="stmt"/>
+        <line num="79" count="1" type="stmt"/>
+        <line num="80" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="81" count="30607" type="stmt"/>
+        <line num="82" count="30607" type="stmt"/>
+        <line num="83" count="30607" type="stmt"/>
+        <line num="85" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="86" count="30620" type="stmt"/>
+        <line num="87" count="30620" type="cond" truecount="1" falsecount="0"/>
+        <line num="88" count="13" type="stmt"/>
+        <line num="89" count="13" type="cond" truecount="1" falsecount="0"/>
+        <line num="90" count="30607" type="stmt"/>
+        <line num="91" count="30607" type="stmt"/>
+        <line num="92" count="30607" type="stmt"/>
+        <line num="93" count="30607" type="stmt"/>
+        <line num="94" count="30607" type="stmt"/>
+        <line num="95" count="30620" type="stmt"/>
+        <line num="97" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="98" count="589" type="stmt"/>
+        <line num="99" count="589" type="stmt"/>
+        <line num="101" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="102" count="30101" type="stmt"/>
+        <line num="103" count="30101" type="stmt"/>
+        <line num="105" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="106" count="252" type="stmt"/>
+        <line num="107" count="252" type="stmt"/>
+        <line num="109" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="110" count="11" type="stmt"/>
+        <line num="111" count="11" type="stmt"/>
+        <line num="112" count="1" type="stmt"/>
+      </file>
+      <file name="palette-size.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/domain/palette-size.ts">
+        <metrics statements="10" coveredstatements="10" conditionals="7" coveredconditionals="7" methods="2" coveredmethods="2"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="9" count="1" type="stmt"/>
+        <line num="10" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="12" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="13" count="129" type="cond" truecount="4" falsecount="0"/>
+        <line num="14" count="12" type="stmt"/>
+        <line num="15" count="12" type="cond" truecount="1" falsecount="0"/>
+        <line num="16" count="117" type="stmt"/>
+        <line num="17" count="129" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.domain.harmony">
+      <metrics statements="123" coveredstatements="123" conditionals="25" coveredconditionals="25" methods="13" coveredmethods="13"/>
+      <file name="analogous.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/domain/harmony/analogous.ts">
+        <metrics statements="36" coveredstatements="36" conditionals="9" coveredconditionals="9" methods="3" coveredmethods="3"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="17" count="59" type="cond" truecount="1" falsecount="0"/>
+        <line num="18" count="59" type="stmt"/>
+        <line num="19" count="59" type="stmt"/>
+        <line num="20" count="59" type="cond" truecount="1" falsecount="0"/>
+        <line num="21" count="97" type="stmt"/>
+        <line num="22" count="97" type="cond" truecount="1" falsecount="0"/>
+        <line num="23" count="76" type="stmt"/>
+        <line num="24" count="76" type="stmt"/>
+        <line num="25" count="97" type="stmt"/>
+        <line num="26" count="97" type="stmt"/>
+        <line num="27" count="59" type="stmt"/>
+        <line num="28" count="59" type="stmt"/>
+        <line num="30" count="232" type="cond" truecount="1" falsecount="0"/>
+        <line num="31" count="232" type="cond" truecount="1" falsecount="0"/>
+        <line num="32" count="59" type="stmt"/>
+        <line num="33" count="59" type="cond" truecount="1" falsecount="0"/>
+        <line num="34" count="173" type="stmt"/>
+        <line num="35" count="173" type="stmt"/>
+        <line num="36" count="173" type="stmt"/>
+        <line num="37" count="173" type="stmt"/>
+        <line num="38" count="173" type="stmt"/>
+        <line num="39" count="173" type="stmt"/>
+        <line num="40" count="173" type="cond" truecount="1" falsecount="0"/>
+        <line num="41" count="173" type="stmt"/>
+        <line num="42" count="173" type="stmt"/>
+        <line num="43" count="173" type="stmt"/>
+        <line num="44" count="173" type="stmt"/>
+        <line num="50" count="1" type="stmt"/>
+        <line num="51" count="1" type="stmt"/>
+        <line num="52" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="53" count="59" type="stmt"/>
+        <line num="54" count="59" type="cond" truecount="1" falsecount="0"/>
+        <line num="55" count="59" type="stmt"/>
+        <line num="56" count="1" type="stmt"/>
+      </file>
+      <file name="complementary.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/domain/harmony/complementary.ts">
+        <metrics statements="21" coveredstatements="21" conditionals="4" coveredconditionals="4" methods="3" coveredmethods="3"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="17" count="73" type="cond" truecount="1" falsecount="0"/>
+        <line num="18" count="73" type="stmt"/>
+        <line num="19" count="73" type="cond" truecount="1" falsecount="0"/>
+        <line num="20" count="73" type="stmt"/>
+        <line num="21" count="73" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="26" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="27" count="29" type="stmt"/>
+        <line num="28" count="29" type="stmt"/>
+        <line num="29" count="29" type="stmt"/>
+        <line num="33" count="29" type="cond" truecount="1" falsecount="0"/>
+        <line num="34" count="73" type="stmt"/>
+        <line num="35" count="73" type="stmt"/>
+        <line num="36" count="73" type="stmt"/>
+        <line num="37" count="73" type="stmt"/>
+        <line num="39" count="29" type="stmt"/>
+        <line num="40" count="29" type="stmt"/>
+        <line num="41" count="1" type="stmt"/>
+      </file>
+      <file name="index.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/domain/harmony/index.ts">
+        <metrics statements="19" coveredstatements="19" conditionals="3" coveredconditionals="3" methods="1" coveredmethods="1"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="28" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="29" count="90" type="stmt"/>
+        <line num="30" count="90" type="stmt"/>
+        <line num="31" count="90" type="stmt"/>
+        <line num="32" count="90" type="stmt"/>
+        <line num="33" count="90" type="stmt"/>
+        <line num="34" count="90" type="stmt"/>
+        <line num="35" count="90" type="stmt"/>
+        <line num="36" count="90" type="cond" truecount="1" falsecount="0"/>
+        <line num="37" count="5" type="stmt"/>
+        <line num="38" count="5" type="cond" truecount="1" falsecount="0"/>
+        <line num="39" count="85" type="stmt"/>
+        <line num="40" count="85" type="stmt"/>
+      </file>
+      <file name="triadic.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/domain/harmony/triadic.ts">
+        <metrics statements="47" coveredstatements="47" conditionals="8" coveredconditionals="8" methods="5" coveredmethods="5"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="26" count="24" type="cond" truecount="1" falsecount="0"/>
+        <line num="27" count="24" type="stmt"/>
+        <line num="28" count="24" type="stmt"/>
+        <line num="30" count="73" type="cond" truecount="1" falsecount="0"/>
+        <line num="31" count="73" type="stmt"/>
+        <line num="32" count="73" type="cond" truecount="1" falsecount="0"/>
+        <line num="33" count="73" type="stmt"/>
+        <line num="34" count="73" type="stmt"/>
+        <line num="36" count="73" type="cond" truecount="1" falsecount="0"/>
+        <line num="37" count="73" type="stmt"/>
+        <line num="38" count="73" type="stmt"/>
+        <line num="44" count="1" type="stmt"/>
+        <line num="45" count="1" type="stmt"/>
+        <line num="47" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="48" count="27" type="stmt"/>
+        <line num="49" count="27" type="stmt"/>
+        <line num="50" count="27" type="stmt"/>
+        <line num="53" count="27" type="stmt"/>
+        <line num="54" count="27" type="stmt"/>
+        <line num="55" count="27" type="stmt"/>
+        <line num="56" count="27" type="cond" truecount="1" falsecount="0"/>
+        <line num="57" count="22" type="stmt"/>
+        <line num="58" count="22" type="stmt"/>
+        <line num="61" count="27" type="cond" truecount="1" falsecount="0"/>
+        <line num="62" count="17" type="stmt"/>
+        <line num="63" count="17" type="stmt"/>
+        <line num="64" count="17" type="stmt"/>
+        <line num="65" count="17" type="stmt"/>
+        <line num="66" count="17" type="stmt"/>
+        <line num="67" count="17" type="stmt"/>
+        <line num="68" count="17" type="stmt"/>
+        <line num="69" count="17" type="stmt"/>
+        <line num="70" count="27" type="cond" truecount="1" falsecount="0"/>
+        <line num="71" count="7" type="stmt"/>
+        <line num="72" count="7" type="stmt"/>
+        <line num="73" count="7" type="stmt"/>
+        <line num="74" count="7" type="stmt"/>
+        <line num="75" count="7" type="stmt"/>
+        <line num="76" count="7" type="stmt"/>
+        <line num="77" count="7" type="stmt"/>
+        <line num="78" count="7" type="stmt"/>
+        <line num="80" count="27" type="stmt"/>
+        <line num="81" count="27" type="stmt"/>
+        <line num="82" count="1" type="stmt"/>
+      </file>
+      <file name="types.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/domain/harmony/types.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="1" coveredconditionals="1" methods="1" coveredmethods="1"/>
+      </file>
+    </package>
+    <package name="src.domain.naming">
+      <metrics statements="166" coveredstatements="166" conditionals="3" coveredconditionals="3" methods="1" coveredmethods="1"/>
+      <file name="css-named-colors.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/domain/naming/css-named-colors.ts">
+        <metrics statements="150" coveredstatements="150" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="10" count="1" type="stmt"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="28" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="30" count="1" type="stmt"/>
+        <line num="31" count="1" type="stmt"/>
+        <line num="32" count="1" type="stmt"/>
+        <line num="33" count="1" type="stmt"/>
+        <line num="34" count="1" type="stmt"/>
+        <line num="35" count="1" type="stmt"/>
+        <line num="36" count="1" type="stmt"/>
+        <line num="37" count="1" type="stmt"/>
+        <line num="38" count="1" type="stmt"/>
+        <line num="39" count="1" type="stmt"/>
+        <line num="40" count="1" type="stmt"/>
+        <line num="41" count="1" type="stmt"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="43" count="1" type="stmt"/>
+        <line num="44" count="1" type="stmt"/>
+        <line num="45" count="1" type="stmt"/>
+        <line num="46" count="1" type="stmt"/>
+        <line num="47" count="1" type="stmt"/>
+        <line num="48" count="1" type="stmt"/>
+        <line num="49" count="1" type="stmt"/>
+        <line num="50" count="1" type="stmt"/>
+        <line num="51" count="1" type="stmt"/>
+        <line num="52" count="1" type="stmt"/>
+        <line num="53" count="1" type="stmt"/>
+        <line num="54" count="1" type="stmt"/>
+        <line num="55" count="1" type="stmt"/>
+        <line num="56" count="1" type="stmt"/>
+        <line num="57" count="1" type="stmt"/>
+        <line num="58" count="1" type="stmt"/>
+        <line num="59" count="1" type="stmt"/>
+        <line num="60" count="1" type="stmt"/>
+        <line num="61" count="1" type="stmt"/>
+        <line num="62" count="1" type="stmt"/>
+        <line num="63" count="1" type="stmt"/>
+        <line num="64" count="1" type="stmt"/>
+        <line num="65" count="1" type="stmt"/>
+        <line num="66" count="1" type="stmt"/>
+        <line num="67" count="1" type="stmt"/>
+        <line num="68" count="1" type="stmt"/>
+        <line num="69" count="1" type="stmt"/>
+        <line num="70" count="1" type="stmt"/>
+        <line num="71" count="1" type="stmt"/>
+        <line num="72" count="1" type="stmt"/>
+        <line num="73" count="1" type="stmt"/>
+        <line num="74" count="1" type="stmt"/>
+        <line num="75" count="1" type="stmt"/>
+        <line num="76" count="1" type="stmt"/>
+        <line num="77" count="1" type="stmt"/>
+        <line num="78" count="1" type="stmt"/>
+        <line num="79" count="1" type="stmt"/>
+        <line num="80" count="1" type="stmt"/>
+        <line num="81" count="1" type="stmt"/>
+        <line num="82" count="1" type="stmt"/>
+        <line num="83" count="1" type="stmt"/>
+        <line num="84" count="1" type="stmt"/>
+        <line num="85" count="1" type="stmt"/>
+        <line num="86" count="1" type="stmt"/>
+        <line num="87" count="1" type="stmt"/>
+        <line num="88" count="1" type="stmt"/>
+        <line num="89" count="1" type="stmt"/>
+        <line num="90" count="1" type="stmt"/>
+        <line num="91" count="1" type="stmt"/>
+        <line num="92" count="1" type="stmt"/>
+        <line num="93" count="1" type="stmt"/>
+        <line num="94" count="1" type="stmt"/>
+        <line num="95" count="1" type="stmt"/>
+        <line num="96" count="1" type="stmt"/>
+        <line num="97" count="1" type="stmt"/>
+        <line num="98" count="1" type="stmt"/>
+        <line num="99" count="1" type="stmt"/>
+        <line num="100" count="1" type="stmt"/>
+        <line num="101" count="1" type="stmt"/>
+        <line num="102" count="1" type="stmt"/>
+        <line num="103" count="1" type="stmt"/>
+        <line num="104" count="1" type="stmt"/>
+        <line num="105" count="1" type="stmt"/>
+        <line num="106" count="1" type="stmt"/>
+        <line num="107" count="1" type="stmt"/>
+        <line num="108" count="1" type="stmt"/>
+        <line num="109" count="1" type="stmt"/>
+        <line num="110" count="1" type="stmt"/>
+        <line num="111" count="1" type="stmt"/>
+        <line num="112" count="1" type="stmt"/>
+        <line num="113" count="1" type="stmt"/>
+        <line num="114" count="1" type="stmt"/>
+        <line num="115" count="1" type="stmt"/>
+        <line num="116" count="1" type="stmt"/>
+        <line num="117" count="1" type="stmt"/>
+        <line num="118" count="1" type="stmt"/>
+        <line num="119" count="1" type="stmt"/>
+        <line num="120" count="1" type="stmt"/>
+        <line num="121" count="1" type="stmt"/>
+        <line num="122" count="1" type="stmt"/>
+        <line num="123" count="1" type="stmt"/>
+        <line num="124" count="1" type="stmt"/>
+        <line num="125" count="1" type="stmt"/>
+        <line num="126" count="1" type="stmt"/>
+        <line num="127" count="1" type="stmt"/>
+        <line num="128" count="1" type="stmt"/>
+        <line num="129" count="1" type="stmt"/>
+        <line num="130" count="1" type="stmt"/>
+        <line num="131" count="1" type="stmt"/>
+        <line num="132" count="1" type="stmt"/>
+        <line num="133" count="1" type="stmt"/>
+        <line num="134" count="1" type="stmt"/>
+        <line num="135" count="1" type="stmt"/>
+        <line num="136" count="1" type="stmt"/>
+        <line num="137" count="1" type="stmt"/>
+        <line num="138" count="1" type="stmt"/>
+        <line num="139" count="1" type="stmt"/>
+        <line num="140" count="1" type="stmt"/>
+        <line num="141" count="1" type="stmt"/>
+        <line num="142" count="1" type="stmt"/>
+        <line num="143" count="1" type="stmt"/>
+        <line num="144" count="1" type="stmt"/>
+        <line num="145" count="1" type="stmt"/>
+        <line num="146" count="1" type="stmt"/>
+        <line num="147" count="1" type="stmt"/>
+        <line num="148" count="1" type="stmt"/>
+        <line num="149" count="1" type="stmt"/>
+        <line num="150" count="1" type="stmt"/>
+        <line num="151" count="1" type="stmt"/>
+        <line num="152" count="1" type="stmt"/>
+        <line num="153" count="1" type="stmt"/>
+        <line num="154" count="1" type="stmt"/>
+        <line num="155" count="1" type="stmt"/>
+        <line num="156" count="1" type="stmt"/>
+        <line num="157" count="1" type="stmt"/>
+        <line num="158" count="1" type="stmt"/>
+        <line num="159" count="1" type="stmt"/>
+      </file>
+      <file name="nearest-name.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/domain/naming/nearest-name.ts">
+        <metrics statements="16" coveredstatements="16" conditionals="3" coveredconditionals="3" methods="1" coveredmethods="1"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="9" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="10" count="202" type="stmt"/>
+        <line num="11" count="202" type="stmt"/>
+        <line num="12" count="202" type="stmt"/>
+        <line num="14" count="202" type="cond" truecount="1" falsecount="0"/>
+        <line num="15" count="29896" type="stmt"/>
+        <line num="16" count="29896" type="stmt"/>
+        <line num="17" count="29896" type="stmt"/>
+        <line num="18" count="29896" type="cond" truecount="1" falsecount="0"/>
+        <line num="19" count="1476" type="stmt"/>
+        <line num="20" count="1476" type="stmt"/>
+        <line num="21" count="1476" type="stmt"/>
+        <line num="22" count="29896" type="stmt"/>
+        <line num="24" count="202" type="stmt"/>
+        <line num="25" count="202" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.infrastructure">
+      <metrics statements="5" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+      <file name="clipboard-browser.ts" path="/Users/jose.hernandez/Documents/code/aire-project/src/infrastructure/clipboard-browser.ts">
+        <metrics statements="5" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+        <line num="8" count="1" type="stmt"/>
+        <line num="9" count="1" type="stmt"/>
+        <line num="10" count="0" type="stmt"/>
+        <line num="11" count="0" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.ui">
+      <metrics statements="282" coveredstatements="278" conditionals="57" coveredconditionals="54" methods="11" coveredmethods="11"/>
+      <file name="ColorPalette.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/ColorPalette.tsx">
+        <metrics statements="186" coveredstatements="182" conditionals="45" coveredconditionals="42" methods="6" coveredmethods="6"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="37" count="1" type="stmt"/>
+        <line num="38" count="1" type="stmt"/>
+        <line num="39" count="1" type="stmt"/>
+        <line num="40" count="1" type="stmt"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="43" count="1" type="stmt"/>
+        <line num="44" count="1" type="stmt"/>
+        <line num="45" count="1" type="stmt"/>
+        <line num="46" count="1" type="stmt"/>
+        <line num="47" count="1" type="stmt"/>
+        <line num="48" count="1" type="stmt"/>
+        <line num="49" count="1" type="stmt"/>
+        <line num="50" count="1" type="stmt"/>
+        <line num="51" count="1" type="stmt"/>
+        <line num="52" count="1" type="stmt"/>
+        <line num="53" count="1" type="stmt"/>
+        <line num="55" count="1" type="stmt"/>
+        <line num="56" count="1" type="stmt"/>
+        <line num="57" count="1" type="stmt"/>
+        <line num="58" count="1" type="stmt"/>
+        <line num="59" count="1" type="stmt"/>
+        <line num="60" count="1" type="stmt"/>
+        <line num="61" count="1" type="stmt"/>
+        <line num="63" count="1" type="stmt"/>
+        <line num="64" count="1" type="stmt"/>
+        <line num="65" count="1" type="stmt"/>
+        <line num="66" count="1" type="stmt"/>
+        <line num="67" count="1" type="stmt"/>
+        <line num="68" count="1" type="stmt"/>
+        <line num="70" count="1" type="stmt"/>
+        <line num="71" count="1" type="stmt"/>
+        <line num="72" count="1" type="stmt"/>
+        <line num="73" count="1" type="stmt"/>
+        <line num="74" count="1" type="stmt"/>
+        <line num="76" count="32" type="cond" truecount="1" falsecount="0"/>
+        <line num="77" count="32" type="stmt"/>
+        <line num="78" count="32" type="cond" truecount="1" falsecount="0"/>
+        <line num="79" count="32" type="cond" truecount="1" falsecount="0"/>
+        <line num="80" count="1" type="stmt"/>
+        <line num="81" count="1" type="stmt"/>
+        <line num="82" count="32" type="stmt"/>
+        <line num="84" count="32" type="cond" truecount="1" falsecount="0"/>
+        <line num="85" count="32" type="cond" truecount="4" falsecount="0"/>
+        <line num="86" count="19" type="stmt"/>
+        <line num="87" count="19" type="cond" truecount="1" falsecount="0"/>
+        <line num="88" count="13" type="stmt"/>
+        <line num="89" count="13" type="stmt"/>
+        <line num="91" count="32" type="cond" truecount="1" falsecount="0"/>
+        <line num="92" count="32" type="stmt"/>
+        <line num="93" count="32" type="cond" truecount="1" falsecount="0"/>
+        <line num="94" count="31" type="cond" truecount="1" falsecount="0"/>
+        <line num="95" count="28" type="stmt"/>
+        <line num="96" count="32" type="cond" truecount="1" falsecount="0"/>
+        <line num="97" count="5" type="stmt"/>
+        <line num="98" count="5" type="cond" truecount="1" falsecount="0"/>
+        <line num="99" count="27" type="stmt"/>
+        <line num="100" count="27" type="stmt"/>
+        <line num="102" count="152" type="cond" truecount="1" falsecount="0"/>
+        <line num="103" count="152" type="stmt"/>
+        <line num="104" count="152" type="stmt"/>
+        <line num="105" count="152" type="cond" truecount="1" falsecount="1"/>
+        <line num="106" count="152" type="cond" truecount="1" falsecount="0"/>
+        <line num="107" count="2" type="stmt"/>
+        <line num="108" count="2" type="stmt"/>
+        <line num="109" count="152" type="stmt"/>
+        <line num="111" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="112" count="46" type="stmt"/>
+        <line num="113" count="46" type="stmt"/>
+        <line num="114" count="46" type="stmt"/>
+        <line num="115" count="46" type="stmt"/>
+        <line num="116" count="46" type="stmt"/>
+        <line num="117" count="46" type="stmt"/>
+        <line num="118" count="46" type="stmt"/>
+        <line num="119" count="46" type="stmt"/>
+        <line num="120" count="46" type="stmt"/>
+        <line num="121" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="122" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="123" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="124" count="32" type="stmt"/>
+        <line num="125" count="46" type="stmt"/>
+        <line num="126" count="46" type="stmt"/>
+        <line num="127" count="46" type="stmt"/>
+        <line num="128" count="46" type="stmt"/>
+        <line num="129" count="46" type="stmt"/>
+        <line num="130" count="46" type="stmt"/>
+        <line num="131" count="46" type="stmt"/>
+        <line num="133" count="46" type="stmt"/>
+        <line num="135" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="136" count="40" type="stmt"/>
+        <line num="137" count="40" type="stmt"/>
+        <line num="138" count="40" type="stmt"/>
+        <line num="139" count="40" type="stmt"/>
+        <line num="140" count="40" type="cond" truecount="1" falsecount="0"/>
+        <line num="141" count="1" type="stmt"/>
+        <line num="142" count="1" type="stmt"/>
+        <line num="143" count="1" type="stmt"/>
+        <line num="144" count="1" type="stmt"/>
+        <line num="145" count="1" type="stmt"/>
+        <line num="146" count="1" type="cond" truecount="0" falsecount="1"/>
+        <line num="147" count="0" type="stmt"/>
+        <line num="148" count="0" type="stmt"/>
+        <line num="149" count="46" type="stmt"/>
+        <line num="151" count="46" type="stmt"/>
+        <line num="152" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="153" count="39" type="cond" truecount="1" falsecount="0"/>
+        <line num="154" count="152" type="stmt"/>
+        <line num="155" count="152" type="stmt"/>
+        <line num="156" count="152" type="stmt"/>
+        <line num="157" count="39" type="stmt"/>
+        <line num="158" count="46" type="stmt"/>
+        <line num="159" count="46" type="stmt"/>
+        <line num="161" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="162" count="39" type="cond" truecount="1" falsecount="0"/>
+        <line num="163" count="46" type="stmt"/>
+        <line num="165" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="166" count="39" type="cond" truecount="0" falsecount="1"/>
+        <line num="167" count="0" type="stmt"/>
+        <line num="168" count="0" type="stmt"/>
+        <line num="169" count="46" type="stmt"/>
+        <line num="171" count="46" type="stmt"/>
+        <line num="172" count="46" type="cond" truecount="2" falsecount="0"/>
+        <line num="173" count="32" type="cond" truecount="1" falsecount="0"/>
+        <line num="174" count="3" type="stmt"/>
+        <line num="175" count="3" type="stmt"/>
+        <line num="176" count="32" type="stmt"/>
+        <line num="177" count="46" type="stmt"/>
+        <line num="178" count="46" type="stmt"/>
+        <line num="180" count="46" type="stmt"/>
+        <line num="181" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="182" count="5" type="cond" truecount="1" falsecount="0"/>
+        <line num="183" count="1" type="stmt"/>
+        <line num="184" count="1" type="stmt"/>
+        <line num="185" count="5" type="stmt"/>
+        <line num="186" count="5" type="stmt"/>
+        <line num="187" count="5" type="cond" truecount="1" falsecount="0"/>
+        <line num="188" count="1" type="stmt"/>
+        <line num="189" count="1" type="stmt"/>
+        <line num="190" count="5" type="stmt"/>
+        <line num="191" count="5" type="stmt"/>
+        <line num="192" count="46" type="stmt"/>
+        <line num="193" count="46" type="stmt"/>
+        <line num="195" count="46" type="stmt"/>
+        <line num="196" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="197" count="5" type="stmt"/>
+        <line num="198" count="5" type="cond" truecount="1" falsecount="0"/>
+        <line num="199" count="4" type="stmt"/>
+        <line num="200" count="5" type="cond" truecount="1" falsecount="0"/>
+        <line num="201" count="5" type="cond" truecount="1" falsecount="0"/>
+        <line num="202" count="1" type="stmt"/>
+        <line num="203" count="1" type="stmt"/>
+        <line num="204" count="5" type="stmt"/>
+        <line num="205" count="46" type="stmt"/>
+        <line num="206" count="46" type="stmt"/>
+        <line num="208" count="46" type="stmt"/>
+        <line num="209" count="46" type="stmt"/>
+        <line num="210" count="46" type="stmt"/>
+        <line num="211" count="46" type="stmt"/>
+        <line num="212" count="46" type="stmt"/>
+        <line num="214" count="46" type="stmt"/>
+        <line num="216" count="46" type="stmt"/>
+        <line num="217" count="46" type="stmt"/>
+        <line num="218" count="46" type="stmt"/>
+        <line num="219" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="220" count="6" type="stmt"/>
+        <line num="221" count="6" type="stmt"/>
+        <line num="222" count="6" type="cond" truecount="1" falsecount="0"/>
+        <line num="224" count="1" type="stmt"/>
+        <line num="225" count="6" type="stmt"/>
+        <line num="226" count="46" type="stmt"/>
+        <line num="227" count="46" type="stmt"/>
+        <line num="228" count="46" type="stmt"/>
+        <line num="229" count="46" type="stmt"/>
+        <line num="230" count="46" type="stmt"/>
+        <line num="231" count="46" type="stmt"/>
+        <line num="232" count="46" type="stmt"/>
+        <line num="233" count="46" type="stmt"/>
+        <line num="234" count="46" type="cond" truecount="1" falsecount="0"/>
+        <line num="235" count="1" type="stmt"/>
+        <line num="236" count="1" type="stmt"/>
+        <line num="237" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="238" count="45" type="stmt"/>
+        <line num="239" count="46" type="stmt"/>
+        <line num="240" count="46" type="stmt"/>
+        <line num="241" count="46" type="stmt"/>
+        <line num="243" count="46" type="stmt"/>
+      </file>
+      <file name="ColorWheelBlock.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/ColorWheelBlock.tsx">
+        <metrics statements="7" coveredstatements="7" conditionals="1" coveredconditionals="1" methods="1" coveredmethods="1"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="8" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="9" count="47" type="stmt"/>
+        <line num="10" count="47" type="stmt"/>
+        <line num="11" count="47" type="stmt"/>
+        <line num="12" count="47" type="stmt"/>
+        <line num="14" count="47" type="stmt"/>
+      </file>
+      <file name="PalettePreview.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/PalettePreview.tsx">
+        <metrics statements="27" coveredstatements="27" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="9" count="1" type="stmt"/>
+        <line num="10" count="1" type="stmt"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="24" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="25" count="6" type="stmt"/>
+        <line num="26" count="6" type="stmt"/>
+        <line num="27" count="6" type="cond" truecount="1" falsecount="0"/>
+        <line num="28" count="19" type="stmt"/>
+        <line num="29" count="19" type="stmt"/>
+        <line num="30" count="19" type="stmt"/>
+        <line num="31" count="19" type="stmt"/>
+        <line num="33" count="19" type="stmt"/>
+        <line num="34" count="19" type="stmt"/>
+        <line num="35" count="6" type="stmt"/>
+        <line num="36" count="6" type="stmt"/>
+        <line num="38" count="6" type="stmt"/>
+      </file>
+      <file name="SwatchBar.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/SwatchBar.tsx">
+        <metrics statements="38" coveredstatements="38" conditionals="5" coveredconditionals="5" methods="2" coveredmethods="2"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="28" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="30" count="1" type="stmt"/>
+        <line num="31" count="1" type="stmt"/>
+        <line num="32" count="1" type="stmt"/>
+        <line num="33" count="1" type="stmt"/>
+        <line num="35" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="36" count="61" type="stmt"/>
+        <line num="37" count="61" type="stmt"/>
+        <line num="38" count="61" type="stmt"/>
+        <line num="39" count="61" type="stmt"/>
+        <line num="40" count="61" type="stmt"/>
+        <line num="41" count="61" type="stmt"/>
+        <line num="43" count="61" type="cond" truecount="1" falsecount="0"/>
+        <line num="44" count="196" type="stmt"/>
+        <line num="45" count="196" type="stmt"/>
+        <line num="46" count="196" type="stmt"/>
+        <line num="47" count="196" type="stmt"/>
+        <line num="49" count="196" type="stmt"/>
+        <line num="50" count="196" type="stmt"/>
+        <line num="51" count="196" type="stmt"/>
+        <line num="52" count="196" type="cond" truecount="3" falsecount="0"/>
+        <line num="53" count="196" type="stmt"/>
+        <line num="54" count="196" type="stmt"/>
+        <line num="55" count="61" type="stmt"/>
+        <line num="56" count="61" type="stmt"/>
+        <line num="58" count="61" type="stmt"/>
+      </file>
+      <file name="Toast.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/Toast.tsx">
+        <metrics statements="24" coveredstatements="24" conditionals="4" coveredconditionals="4" methods="1" coveredmethods="1"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="20" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="21" count="54" type="stmt"/>
+        <line num="22" count="54" type="stmt"/>
+        <line num="23" count="54" type="stmt"/>
+        <line num="24" count="54" type="stmt"/>
+        <line num="25" count="54" type="cond" truecount="2" falsecount="0"/>
+        <line num="26" count="42" type="stmt"/>
+        <line num="27" count="42" type="cond" truecount="1" falsecount="0"/>
+        <line num="29" count="12" type="stmt"/>
+        <line num="30" count="12" type="stmt"/>
+        <line num="31" count="12" type="stmt"/>
+        <line num="32" count="12" type="stmt"/>
+        <line num="33" count="12" type="stmt"/>
+        <line num="34" count="12" type="stmt"/>
+        <line num="35" count="12" type="stmt"/>
+        <line num="36" count="12" type="stmt"/>
+        <line num="38" count="12" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.ui.controls">
+      <metrics statements="53" coveredstatements="51" conditionals="12" coveredconditionals="9" methods="6" coveredmethods="6"/>
+      <file name="HarmonyControl.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/controls/HarmonyControl.tsx">
+        <metrics statements="30" coveredstatements="28" conditionals="5" coveredconditionals="3" methods="3" coveredmethods="3"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="10" count="1" type="stmt"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="16" count="3" type="cond" truecount="1" falsecount="0"/>
+        <line num="17" count="3" type="stmt"/>
+        <line num="18" count="3" type="cond" truecount="0" falsecount="1"/>
+        <line num="19" count="0" type="cond" truecount="0" falsecount="1"/>
+        <line num="20" count="0" type="stmt"/>
+        <line num="22" count="3" type="stmt"/>
+        <line num="28" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="29" count="50" type="stmt"/>
+        <line num="30" count="50" type="stmt"/>
+        <line num="31" count="50" type="stmt"/>
+        <line num="32" count="50" type="stmt"/>
+        <line num="33" count="50" type="stmt"/>
+        <line num="34" count="50" type="stmt"/>
+        <line num="35" count="50" type="stmt"/>
+        <line num="36" count="50" type="stmt"/>
+        <line num="37" count="50" type="stmt"/>
+        <line num="38" count="50" type="stmt"/>
+        <line num="39" count="50" type="cond" truecount="1" falsecount="0"/>
+        <line num="40" count="3" type="stmt"/>
+        <line num="41" count="3" type="stmt"/>
+        <line num="42" count="3" type="stmt"/>
+        <line num="43" count="3" type="stmt"/>
+        <line num="44" count="50" type="stmt"/>
+        <line num="46" count="50" type="stmt"/>
+      </file>
+      <file name="SizeControl.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/controls/SizeControl.tsx">
+        <metrics statements="23" coveredstatements="23" conditionals="7" coveredconditionals="6" methods="3" coveredmethods="3"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="13" count="3" type="cond" truecount="1" falsecount="0"/>
+        <line num="14" count="3" type="cond" truecount="2" falsecount="1"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="21" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="22" count="51" type="stmt"/>
+        <line num="23" count="51" type="stmt"/>
+        <line num="24" count="51" type="stmt"/>
+        <line num="25" count="51" type="stmt"/>
+        <line num="26" count="51" type="stmt"/>
+        <line num="27" count="51" type="cond" truecount="1" falsecount="0"/>
+        <line num="28" count="204" type="stmt"/>
+        <line num="29" count="204" type="stmt"/>
+        <line num="30" count="51" type="stmt"/>
+        <line num="31" count="51" type="cond" truecount="1" falsecount="0"/>
+        <line num="32" count="3" type="stmt"/>
+        <line num="33" count="3" type="stmt"/>
+        <line num="34" count="3" type="stmt"/>
+        <line num="35" count="3" type="stmt"/>
+        <line num="36" count="3" type="stmt"/>
+        <line num="37" count="51" type="stmt"/>
+        <line num="39" count="51" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.ui.primitives">
+      <metrics statements="272" coveredstatements="260" conditionals="41" coveredconditionals="37" methods="12" coveredmethods="12"/>
+      <file name="CopyButton.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/primitives/CopyButton.tsx">
+        <metrics statements="56" coveredstatements="56" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="9" count="1" type="stmt"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="28" count="1" type="stmt"/>
+        <line num="31" count="174" type="cond" truecount="1" falsecount="0"/>
+        <line num="32" count="174" type="stmt"/>
+        <line num="33" count="174" type="stmt"/>
+        <line num="34" count="174" type="stmt"/>
+        <line num="35" count="174" type="stmt"/>
+        <line num="36" count="174" type="stmt"/>
+        <line num="37" count="174" type="stmt"/>
+        <line num="38" count="174" type="stmt"/>
+        <line num="39" count="174" type="stmt"/>
+        <line num="40" count="174" type="stmt"/>
+        <line num="41" count="174" type="stmt"/>
+        <line num="42" count="174" type="stmt"/>
+        <line num="43" count="174" type="stmt"/>
+        <line num="44" count="174" type="stmt"/>
+        <line num="45" count="174" type="stmt"/>
+        <line num="46" count="174" type="stmt"/>
+        <line num="48" count="174" type="stmt"/>
+        <line num="49" count="174" type="stmt"/>
+        <line num="50" count="174" type="stmt"/>
+        <line num="52" count="174" type="stmt"/>
+        <line num="54" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="55" count="174" type="stmt"/>
+        <line num="56" count="174" type="stmt"/>
+        <line num="57" count="174" type="stmt"/>
+        <line num="58" count="174" type="stmt"/>
+        <line num="59" count="174" type="stmt"/>
+        <line num="60" count="174" type="stmt"/>
+        <line num="61" count="174" type="stmt"/>
+        <line num="62" count="174" type="stmt"/>
+        <line num="63" count="174" type="stmt"/>
+        <line num="64" count="174" type="stmt"/>
+        <line num="65" count="174" type="stmt"/>
+        <line num="66" count="174" type="stmt"/>
+        <line num="68" count="174" type="stmt"/>
+        <line num="69" count="174" type="stmt"/>
+        <line num="71" count="174" type="stmt"/>
+      </file>
+      <file name="InlineFeedback.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/primitives/InlineFeedback.tsx">
+        <metrics statements="41" coveredstatements="41" conditionals="4" coveredconditionals="4" methods="2" coveredmethods="2"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="29" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="30" count="12" type="stmt"/>
+        <line num="31" count="12" type="stmt"/>
+        <line num="32" count="12" type="cond" truecount="2" falsecount="0"/>
+        <line num="33" count="12" type="stmt"/>
+        <line num="35" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="36" count="12" type="stmt"/>
+        <line num="37" count="12" type="stmt"/>
+        <line num="38" count="12" type="stmt"/>
+        <line num="39" count="12" type="stmt"/>
+        <line num="40" count="12" type="stmt"/>
+        <line num="41" count="12" type="stmt"/>
+        <line num="42" count="12" type="stmt"/>
+        <line num="43" count="12" type="stmt"/>
+        <line num="44" count="12" type="stmt"/>
+        <line num="45" count="12" type="stmt"/>
+        <line num="46" count="12" type="stmt"/>
+        <line num="47" count="12" type="stmt"/>
+        <line num="48" count="12" type="stmt"/>
+        <line num="49" count="12" type="stmt"/>
+        <line num="50" count="12" type="stmt"/>
+        <line num="51" count="12" type="stmt"/>
+        <line num="52" count="12" type="stmt"/>
+        <line num="54" count="12" type="stmt"/>
+        <line num="55" count="12" type="stmt"/>
+        <line num="57" count="12" type="stmt"/>
+      </file>
+      <file name="SegmentedControl.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/primitives/SegmentedControl.tsx">
+        <metrics statements="110" coveredstatements="98" conditionals="28" coveredconditionals="24" methods="5" coveredmethods="5"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="30" count="1" type="stmt"/>
+        <line num="31" count="1" type="stmt"/>
+        <line num="32" count="1" type="stmt"/>
+        <line num="33" count="1" type="stmt"/>
+        <line num="34" count="1" type="stmt"/>
+        <line num="35" count="1" type="stmt"/>
+        <line num="36" count="1" type="stmt"/>
+        <line num="37" count="1" type="stmt"/>
+        <line num="39" count="347" type="cond" truecount="1" falsecount="0"/>
+        <line num="40" count="347" type="stmt"/>
+        <line num="41" count="347" type="stmt"/>
+        <line num="42" count="347" type="stmt"/>
+        <line num="43" count="347" type="stmt"/>
+        <line num="44" count="347" type="stmt"/>
+        <line num="45" count="347" type="stmt"/>
+        <line num="46" count="347" type="cond" truecount="2" falsecount="0"/>
+        <line num="47" count="347" type="stmt"/>
+        <line num="48" count="347" type="cond" truecount="2" falsecount="0"/>
+        <line num="49" count="347" type="cond" truecount="2" falsecount="0"/>
+        <line num="50" count="347" type="stmt"/>
+        <line num="51" count="347" type="stmt"/>
+        <line num="52" count="347" type="cond" truecount="2" falsecount="0"/>
+        <line num="53" count="347" type="stmt"/>
+        <line num="54" count="347" type="stmt"/>
+        <line num="55" count="347" type="stmt"/>
+        <line num="56" count="347" type="stmt"/>
+        <line num="58" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="59" count="98" type="stmt"/>
+        <line num="60" count="98" type="stmt"/>
+        <line num="61" count="98" type="stmt"/>
+        <line num="62" count="98" type="stmt"/>
+        <line num="63" count="98" type="stmt"/>
+        <line num="64" count="98" type="stmt"/>
+        <line num="65" count="98" type="stmt"/>
+        <line num="67" count="98" type="stmt"/>
+        <line num="68" count="98" type="cond" truecount="1" falsecount="0"/>
+        <line num="69" count="3" type="stmt"/>
+        <line num="70" count="3" type="cond" truecount="0" falsecount="1"/>
+        <line num="71" count="3" type="stmt"/>
+        <line num="72" count="3" type="stmt"/>
+        <line num="73" count="3" type="stmt"/>
+        <line num="74" count="98" type="stmt"/>
+        <line num="75" count="98" type="stmt"/>
+        <line num="77" count="98" type="stmt"/>
+        <line num="78" count="98" type="cond" truecount="1" falsecount="0"/>
+        <line num="79" count="3" type="stmt"/>
+        <line num="80" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="81" count="1" type="stmt"/>
+        <line num="82" count="1" type="stmt"/>
+        <line num="83" count="1" type="stmt"/>
+        <line num="84" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="85" count="3" type="cond" truecount="0" falsecount="1"/>
+        <line num="86" count="0" type="stmt"/>
+        <line num="87" count="0" type="stmt"/>
+        <line num="88" count="0" type="stmt"/>
+        <line num="89" count="0" type="cond" truecount="1" falsecount="0"/>
+        <line num="90" count="3" type="cond" truecount="0" falsecount="1"/>
+        <line num="91" count="0" type="stmt"/>
+        <line num="92" count="0" type="stmt"/>
+        <line num="93" count="0" type="stmt"/>
+        <line num="94" count="0" type="cond" truecount="1" falsecount="0"/>
+        <line num="95" count="3" type="cond" truecount="0" falsecount="1"/>
+        <line num="96" count="0" type="stmt"/>
+        <line num="97" count="0" type="stmt"/>
+        <line num="98" count="0" type="stmt"/>
+        <line num="99" count="0" type="cond" truecount="1" falsecount="0"/>
+        <line num="100" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="101" count="2" type="stmt"/>
+        <line num="102" count="2" type="stmt"/>
+        <line num="103" count="2" type="stmt"/>
+        <line num="104" count="3" type="stmt"/>
+        <line num="105" count="98" type="stmt"/>
+        <line num="106" count="98" type="stmt"/>
+        <line num="108" count="98" type="stmt"/>
+        <line num="109" count="98" type="stmt"/>
+        <line num="110" count="98" type="stmt"/>
+        <line num="111" count="98" type="stmt"/>
+        <line num="112" count="98" type="stmt"/>
+        <line num="113" count="98" type="stmt"/>
+        <line num="114" count="98" type="stmt"/>
+        <line num="116" count="98" type="cond" truecount="1" falsecount="0"/>
+        <line num="117" count="347" type="stmt"/>
+        <line num="118" count="347" type="stmt"/>
+        <line num="119" count="347" type="stmt"/>
+        <line num="120" count="347" type="stmt"/>
+        <line num="121" count="347" type="stmt"/>
+        <line num="122" count="347" type="cond" truecount="1" falsecount="0"/>
+        <line num="123" count="694" type="stmt"/>
+        <line num="124" count="694" type="stmt"/>
+        <line num="125" count="347" type="stmt"/>
+        <line num="126" count="347" type="stmt"/>
+        <line num="127" count="347" type="stmt"/>
+        <line num="128" count="347" type="stmt"/>
+        <line num="129" count="347" type="stmt"/>
+        <line num="130" count="347" type="cond" truecount="1" falsecount="0"/>
+        <line num="131" count="347" type="cond" truecount="1" falsecount="0"/>
+        <line num="133" count="347" type="stmt"/>
+        <line num="134" count="347" type="stmt"/>
+        <line num="136" count="98" type="stmt"/>
+        <line num="137" count="98" type="stmt"/>
+        <line num="139" count="98" type="stmt"/>
+      </file>
+      <file name="Swatch.tsx" path="/Users/jose.hernandez/Documents/code/aire-project/src/ui/primitives/Swatch.tsx">
+        <metrics statements="65" coveredstatements="65" conditionals="7" coveredconditionals="7" methods="3" coveredmethods="3"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="28" count="1" type="stmt"/>
+        <line num="30" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="31" count="179" type="stmt"/>
+        <line num="32" count="179" type="stmt"/>
+        <line num="33" count="179" type="stmt"/>
+        <line num="34" count="179" type="stmt"/>
+        <line num="35" count="179" type="stmt"/>
+        <line num="36" count="179" type="stmt"/>
+        <line num="37" count="179" type="stmt"/>
+        <line num="38" count="179" type="stmt"/>
+        <line num="40" count="1" type="stmt"/>
+        <line num="41" count="1" type="stmt"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="43" count="1" type="stmt"/>
+        <line num="44" count="1" type="stmt"/>
+        <line num="45" count="1" type="stmt"/>
+        <line num="46" count="1" type="stmt"/>
+        <line num="48" count="1" type="stmt"/>
+        <line num="49" count="1" type="stmt"/>
+        <line num="50" count="1" type="stmt"/>
+        <line num="51" count="1" type="stmt"/>
+        <line num="52" count="1" type="stmt"/>
+        <line num="53" count="1" type="stmt"/>
+        <line num="54" count="1" type="stmt"/>
+        <line num="56" count="179" type="cond" truecount="1" falsecount="0"/>
+        <line num="57" count="179" type="stmt"/>
+        <line num="58" count="179" type="cond" truecount="2" falsecount="0"/>
+        <line num="59" count="179" type="stmt"/>
+        <line num="61" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="62" count="179" type="stmt"/>
+        <line num="64" count="179" type="stmt"/>
+        <line num="65" count="179" type="stmt"/>
+        <line num="66" count="179" type="stmt"/>
+        <line num="67" count="179" type="stmt"/>
+        <line num="68" count="179" type="stmt"/>
+        <line num="70" count="179" type="stmt"/>
+        <line num="71" count="179" type="stmt"/>
+        <line num="72" count="179" type="stmt"/>
+        <line num="73" count="179" type="stmt"/>
+        <line num="74" count="179" type="stmt"/>
+        <line num="75" count="179" type="stmt"/>
+        <line num="76" count="179" type="stmt"/>
+        <line num="77" count="179" type="stmt"/>
+        <line num="78" count="179" type="stmt"/>
+        <line num="79" count="179" type="stmt"/>
+        <line num="80" count="179" type="stmt"/>
+        <line num="81" count="179" type="cond" truecount="2" falsecount="0"/>
+        <line num="82" count="179" type="stmt"/>
+        <line num="84" count="179" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>

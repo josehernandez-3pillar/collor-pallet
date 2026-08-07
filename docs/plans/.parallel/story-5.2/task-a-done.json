@@ -1,0 +1,11 @@
+{
+  "task_id": "a",
+  "unit_tests_passed": 6,
+  "unit_tests_total": 6,
+  "acceptance_covered": 6,
+  "acceptance_total": 6,
+  "files_changed": [
+    "tsup.config.ts",
+    "tsup.config.test.ts"
+  ]
+}

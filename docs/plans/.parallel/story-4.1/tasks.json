@@ -1,0 +1,130 @@
+{
+  "story_id": "4.1",
+  "decomposable": true,
+  "components": [
+    {
+      "id": "a",
+      "title": "CSS named-color catalog + nearestName",
+      "files": [
+        "src/domain/naming/css-named-colors.ts",
+        "src/domain/naming/nearest-name.ts"
+      ],
+      "test_files": [
+        "src/domain/naming/nearest-name.test.ts"
+      ],
+      "acceptance": [
+        "`css-named-colors.ts` exports catalog `{ name: string; hex: string }[]` or Record (prefer array + `CSS_NAMED_COLORS`); non-empty MVP catalog including common keywords (`red`, `white`, `black`, `blue`, `green`, etc. — prefer comprehensive CSS named-color list)",
+        "`nearestName(color: Color): string` returns non-empty string",
+        "Exact hex match (normalized uppercase per Color policy) returns that keyword when present in catalog",
+        "Euclidean RGB squared distance: `(dr)**2 + (dg)**2 + (db)**2` over catalog entries via `Color.fromHex(entry.hex).toRgb()`; document formula in a brief code comment",
+        "Empty-catalog guard: fallback `'Custom'` must not ship as the happy path — catalog must be non-empty in MVP (fail tests if empty)",
+        "Domain React-free — no React/DOM imports under `src/domain/naming/`",
+        "Unit tests ≥85% on naming modules; colocated `nearest-name.test.ts` covers exact match, non-empty for mid hex, and catalog non-empty"
+      ],
+      "reference_requirements": [
+        "[docs/requirements.md SC-5] Prep: every swatch will show nearest CSS/common name — you own the static catalog + nearest-neighbor mechanism that produces non-empty names.",
+        "[docs/requirements.md FC-2] Missing name under swatches is unacceptable later — nearestName must never return blank for a valid Color.",
+        "[docs/requirements.md Assumptions] Nearest CSS/common name mapping is acceptable (not brand/Pantone names).",
+        "[docs/requirements.md Risks] Document mapping method (Euclidean RGB); hex remains source of truth for identity.",
+        "[docs/requirements.md IN Scope] Swatch bar with nearest CSS/common name — naming engine only in 4.1 (no UI).",
+        "[docs/requirements.md OUT] No Pantone® brand matching.",
+        "[docs/requirements.md Quality Gates] Coverage ≥85% on touched naming packages.",
+        "[00-system-architecture Technology] Color naming = nearest CSS named-color (Euclidean RGB or HSL distance) — implement Euclidean RGB as in story Step 2.",
+        "[00-system-architecture Domain] CssNamedColorCatalog + nearest match; CSS name catalog = static named-color table + distance function.",
+        "[00-system-architecture Entities Swatch] Name from nearest CSS match; always non-empty (fallback e.g. `\"Custom\"` only if needed — catalog must not be empty).",
+        "[00-system-architecture ADR-004] Color naming via nearest CSS keyword (not color-namer package; not hex-only).",
+        "[00-system-architecture package structure] `src/domain/naming/css-named-colors.ts` + `nearest-name.ts`.",
+        "[01-patterns §1.1] naming/ under domain: css-named-colors.ts + nearest-name.ts; pure TS; no React.",
+        "[01-patterns §1.2] Constant `CSS_NAMED_COLORS`; kebab-case files; camelCase `nearestName`.",
+        "[01-patterns §4.1 Vitest AAA] Co-locate nearest-name.test.ts; describe('nearestName'); Arrange→Act→Assert; strong assertions.",
+        "[01-patterns §4.3] Must test nearest name; coverage ≥85%.",
+        "[01-patterns §6 Boundary Map] You own CSS name catalog + nearest match → `src/domain/naming/**` (do not edit application/resolve-color-name.ts).",
+        "[01-patterns §7] Domain modules import no React/DOM; coverage ≥85%; no hardcoded credentials.",
+        "[01-patterns §8] Avoid Singleton for catalogs — plain module export.",
+        "[Story Step 1] Add css-named-colors.ts with CSS named colors; hex UPPERCASE to match Color normalization policy from 2.1.",
+        "[Story Step 2] Implement nearestName(color) per story sketch: iterate CSS_NAMED_COLORS; Color.fromHex(entry.hex); squared Euclidean RGB distance; return best.name.",
+        "[Story System responses — domain] Valid uncommon Color → closest catalog name (non-empty); empty catalog must not ship (fail tests).",
+        "[Story QA] Spot-check red/white/black (or catalog equivalents) at nearestName level; property-style: random Colors → name length > 0.",
+        "[Story Quality] ESLint clean for your files; React-free; tests pass; coverage ≥85% on naming modules.",
+        "[Story OUT] Do NOT add SwatchBar UI (4.2), Brand Pantone names, ML naming APIs, or application/resolve-color-name.ts.",
+        "[Prerequisite 2.1] Import `Color` from `../color` (or correct relative path) — do not reimplement Color; Color.fromHex / toRgb already exist.",
+        "[Sibling contract — resolve] Component b owns resolveColorName; you export `nearestName` and `CSS_NAMED_COLORS` (or catalog export) for b to import — do not edit resolve-color-name.ts."
+      ],
+      "patterns": [
+        "Pure domain catalog: plain TS data module exporting CSS_NAMED_COLORS (01-patterns §1.1 / §8 — no Singleton)",
+        "Nearest-neighbor: Euclidean squared RGB distance over catalog (story Step 2; ADR-004)",
+        "Domain purity: no react/react-dom/DOM imports in naming/* (01-patterns §1.1)",
+        "Vitest AAA: co-located nearest-name.test.ts; describe('nearestName') (01-patterns §4.1)",
+        "Hex policy: catalog hex UPPERCASE `#RRGGBB` to match Color normalization (story Step 1; 2.1)",
+        "Value Object dependency: use Color.fromHex / toRgb — do not parse hex ad hoc in naming"
+      ],
+      "context_files": [
+        "docs/requirements.md",
+        "docs/architecture/design/00-system-architecture-greenfield.md",
+        "docs/architecture/design/01-patterns-and-standards-greenfield.md",
+        "docs/plans/stories/epic-2-story-2.1-Color-and-PaletteSize-domain.md",
+        "src/domain/color.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "title": "ResolveColorName application use case",
+      "files": [
+        "src/application/resolve-color-name.ts"
+      ],
+      "test_files": [
+        "src/application/resolve-color-name.test.ts"
+      ],
+      "acceptance": [
+        "`resolveColorName(hex: string): string` integrates `Color.fromHex(hex)` + `nearestName`",
+        "Exact or near-exact standard colors resolve to expected CSS-style name (spot-check several via resolveColorName)",
+        "Every valid hex produces a non-empty name string",
+        "Repeating the lookup for the same hex returns the same name (idempotent)",
+        "Invalid hex is rejected — throw `DomainError` via `Color.fromHex` (not named)",
+        "Tests: `#FF0000` → `red` (or catalog canonical casing; assert `.toLowerCase()==='red'`); `#FFFFFF` → `white`; random mid hex → non-empty; invalid → throw",
+        "No React in application use case; no SwatchBar UI in this story",
+        "Unit tests ≥85% on resolve-color-name.ts; all listed behaviors asserted"
+      ],
+      "reference_requirements": [
+        "[docs/requirements.md SC-5] Application entry that turns hex → nearest CSS/common name string for later swatch display (UI is 4.2).",
+        "[docs/requirements.md Feature Swatch Bar] Names are nearest CSS/common color names — resolveColorName is the use-case API hosts/UI will call.",
+        "[docs/requirements.md Assumptions] Nearest CSS/common name mapping (not brand names) — surface catalog names as-is.",
+        "[docs/requirements.md Quality Gates] Coverage ≥85% on this use-case module.",
+        "[00-system-architecture Application] ResolveColorNameUseCase — Input: Color/hex → nearest CSS/common name string.",
+        "[00-system-architecture Optional exported pure API] `resolveColorName(hex: string): string` for tests / advanced hosts.",
+        "[00-system-architecture Traceability SC-5] Name + hex covered by ResolveColorNameUseCase (+ Swatch later).",
+        "[00-system-architecture package structure] `src/application/resolve-color-name.ts`.",
+        "[01-patterns §1.1] application/ use cases depend on domain only; resolve-color-name.ts here.",
+        "[01-patterns §4.1 Vitest AAA] Co-locate resolve-color-name.test.ts; describe('resolveColorName'); strong expects.",
+        "[01-patterns §4.3] Must test nearest-name path through use case; coverage ≥85%.",
+        "[01-patterns §6 Boundary Map] You own Resolve color name use case → `src/application/resolve-color-name.ts` (do not edit `src/domain/naming/**`).",
+        "[01-patterns §8] Use Case pattern — thin application function.",
+        "[Story Step 3] `export function resolveColorName(hex: string): string { return nearestName(Color.fromHex(hex)); }`.",
+        "[Story Step 4] Tests for exact and non-empty guarantees — implement resolve-color-name.test.ts per story Tests block (+ idempotent + invalid throw + white).",
+        "[Story System responses] resolveColorName('#FF0000') → 'red' (canonical); repeat identical; valid uncommon → non-empty closest; invalid → DomainError; Unauthorized N/A.",
+        "[Story User ACs] Exact/near-exact names; every valid hex non-empty; idempotent repeats; invalid hex error; no swatch UI required.",
+        "[Story QA-observable] Spot-check red/white/black via resolveColorName; property-style 20 random valid hex → all names length > 0; hex remains identity source of truth.",
+        "[Story Quality] ESLint clean; tests pass; coverage ≥85% on resolve-color-name.ts.",
+        "[Story OUT] Do NOT add SwatchBar UI (4.2), Pantone names, ML APIs, or edit domain naming catalog/algorithm files.",
+        "[Sibling contract — nearestName] Component a owns `src/domain/naming/css-named-colors.ts` + `nearest-name.ts` exporting `nearestName(color: Color): string`. You ONLY import nearestName + Color — never edit naming/* or color.ts. If naming modules are not yet on disk when you start, wait/retry briefly or implement against the import contract; do not reimplement nearest-neighbor or embed a second catalog in application/."
+      ],
+      "patterns": [
+        "Use Case: thin application function compose Color.fromHex → nearestName (01-patterns §8; arch ResolveColorNameUseCase)",
+        "DIP: depend on domain exports only — no UI, no clipboard (01-patterns §1.1)",
+        "Vitest AAA: co-located resolve-color-name.test.ts; describe('resolveColorName') (01-patterns §4.1)",
+        "Error propagation: invalid hex throws DomainError from Color.fromHex — do not catch/swallow (story system responses)",
+        "Idempotency: pure function — same hex → same string (story AC)"
+      ],
+      "context_files": [
+        "docs/requirements.md",
+        "docs/architecture/design/00-system-architecture-greenfield.md",
+        "docs/architecture/design/01-patterns-and-standards-greenfield.md",
+        "docs/plans/stories/epic-2-story-2.1-Color-and-PaletteSize-domain.md",
+        "src/domain/color.ts",
+        "src/domain/naming/nearest-name.ts"
+      ]
+    }
+  ],
+  "reserved_for_integrator": [],
+  "reason_if_atomic": null
+}

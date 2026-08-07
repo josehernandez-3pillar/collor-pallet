@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "helix": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://lab-helix-mcp.3pillarglobal.com/helix-atlas/mcp",
+        "--header",
+        "x-solution-id:<your-solution-id>",
+        "--static-oauth-client-info",
+        "{\"client_id\":\"helix-local-mcp-agent\"}"
+      ]
+    }
+  }
+}

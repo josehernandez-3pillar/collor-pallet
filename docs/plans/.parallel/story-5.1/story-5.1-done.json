@@ -1,0 +1,28 @@
+{
+  "story_id": "5.1",
+  "tests_passed": 228,
+  "tests_total": 228,
+  "coverage_pct": 97,
+  "lint_clean": true,
+  "ac_covered": 7,
+  "ac_total": 7,
+  "dod_gates_passed": true,
+  "files_changed": [
+    "src/application/ports/clipboard.ts",
+    "src/infrastructure/clipboard-browser.ts",
+    "src/application/copy-hex.ts",
+    "src/application/copy-hex.test.ts",
+    "src/ui/primitives/CopyButton.tsx",
+    "src/ui/primitives/CopyButton.test.tsx",
+    "src/ui/primitives/InlineFeedback.tsx",
+    "src/ui/Toast.tsx",
+    "src/ui/Toast.test.tsx",
+    "src/ui/primitives/Swatch.tsx",
+    "src/ui/SwatchBar.tsx",
+    "src/ui/primitives/Swatch.test.tsx",
+    "src/ui/SwatchBar.test.tsx",
+    "src/ui/ColorPalette.tsx",
+    "src/ui/ColorPalette.test.tsx",
+    "docs/stories-implemented/story-5.1-review.md"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "a",
+  "unit_tests_passed": 10,
+  "unit_tests_total": 10,
+  "acceptance_covered": 2,
+  "acceptance_total": 2,
+  "files_changed": [
+    "src/ui/primitives/Swatch.tsx",
+    "src/ui/primitives/Swatch.test.tsx"
+  ]
+}

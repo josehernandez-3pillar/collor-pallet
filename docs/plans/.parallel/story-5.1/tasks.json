@@ -1,0 +1,168 @@
+{
+  "story_id": "5.1",
+  "decomposable": true,
+  "components": [
+    {
+      "id": "a",
+      "title": "Clipboard port, browser adapter, and copyHex use case",
+      "files": [
+        "src/application/ports/clipboard.ts",
+        "src/infrastructure/clipboard-browser.ts",
+        "src/application/copy-hex.ts"
+      ],
+      "test_files": ["src/application/copy-hex.test.ts"],
+      "acceptance": [
+        "Port + browser adapter + `copyHex` use case with unit tests (mock port)",
+        "Application layer has no direct `navigator` reference"
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] Own ClipboardPort + browserClipboard + copyHex only. UI/Toast/Swatch/ColorPalette are siblings or INTEGRATOR. You prove exact hex write via mock port; end-to-end toast paths are INTEGRATOR.",
+        "[Story Step 1] Add port + adapter + use case + unit tests with mock port.",
+        "[Story Description] Define `ClipboardPort.writeText`. Implement `browserClipboard` using `navigator.clipboard.writeText`. `copyHex(color, port)` writes `color.toHex()`. Never call `navigator.clipboard` from application layer directly.",
+        "[Story Tests] `it('copyHex writes hex via port'...)` — Arrange mock port collecting writes; Act `copyHex(Color.fromHex('#AABBCC'), port)`; Assert writes equal `['#AABBCC']`.",
+        "[Story System] Copy success → clipboard = hex; Repeat copy → clipboard overwritten with same hex (idempotent use-case writes); Wrong hex copied = Fail AC (must equal `color.toHex()` / displayed `#RRGGBB`).",
+        "[Story Quality] ESLint 0; coverage on copy-hex; no secrets logged; tests pass.",
+        "[Story OUT] ❌ npm package README/tsup polish (5.2); ❌ History of copied colors; ❌ Copy name instead of hex; ❌ do NOT edit UI files or ColorPalette.",
+        "[docs/requirements.md SC-6] Hex is copyable — copy action places exact `#RRGGBB` on clipboard (you implement the write via port; UI trigger is INTEGRATOR).",
+        "[docs/requirements.md Feature Copy Hex] Clipboard receives the exact displayed `#RRGGBB` (use case writes `color.toHex()`).",
+        "[docs/requirements.md Roles] `palette:copy-hex` — no auth layer; single actor; you do not add login.",
+        "[docs/requirements.md NFR Security] No hardcoded credentials; clipboard only for hex.",
+        "[docs/requirements.md Risks] Clipboard API blocked in insecure contexts — adapter may reject; UI shows error (INTEGRATOR); you do not swallow errors — let reject propagate.",
+        "[01-patterns §3.2 Port/Adapter] DO: `ClipboardPort { writeText(text: string): Promise<void> }`; `browserClipboard` calls `navigator.clipboard.writeText`; `copyHex(color, clipboard)` awaits `clipboard.writeText(color.toHex())`. DON'T: call `navigator` inside `copy-hex.ts`.",
+        "[01-patterns §3.3] Clipboard permission/API failure → reject promise; UI catches (INTEGRATOR). Optional `ClipboardError` type only if needed — do not invent persistence.",
+        "[01-patterns §3.4] Never log secrets or full clipboard contents beyond hex already on screen.",
+        "[01-patterns §4.1] Mock `ClipboardPort` in application tests; never mock domain math. Co-locate `copy-hex.test.ts`. AAA. Strong assertions (exact hex), not toBeTruthy.",
+        "[01-patterns §1.1/§1.3] Port under `application/ports/`; adapter under `infrastructure/`; use case under `application/`; dependency rule: application → ports+domain only; infrastructure implements port.",
+        "[01-patterns §1.2] kebab-case files; camelCase `copyHex` / `browserClipboard`.",
+        "[01-patterns §6 Boundary Map] Own only clipboard port, clipboard-browser adapter, copy-hex (+ test). Do not edit ColorPalette, Swatch*, Toast*, CopyButton.",
+        "[01-patterns §7] Clipboard accessed only through ClipboardPort; coverage ≥85% on copy-hex.ts; hex outputs valid `#RRGGBB` via Color.",
+        "[Prerequisite 4.2 / Color] Import `Color` from `src/domain/color.ts` (read-only). Use `Color.fromHex` / `toHex` — do not edit color.ts.",
+        "[Sibling — UI] Components b/c + INTEGRATOR consume your exports: `ClipboardPort`, `browserClipboard`, `copyHex`. Export them from their modules; do not touch `src/index.ts` (not in this story's Files Touched).",
+        "[INTEGRATOR — reserved ColorPalette] Owns wiring `browserClipboard` + `copyHex` + toast + optional `onCopy`; RTL component tests with mock port; User ACs for toast paths / no login / repeat copy at UI. Workers never edit ColorPalette."
+      ],
+      "patterns": [
+        "Port/Adapter: ClipboardPort + browserClipboard (01-patterns §3.2)",
+        "Use case: copyHex(color, clipboard) → writeText(color.toHex())",
+        "Application never references navigator (DON'T in §3.2)",
+        "Vitest AAA + mock ClipboardPort; coverage ≥85% on copy-hex",
+        "Reject on clipboard failure — do not swallow"
+      ],
+      "context_files": [
+        "src/domain/color.ts",
+        "docs/architecture/design/01-patterns-and-standards-greenfield.md"
+      ]
+    },
+    {
+      "id": "b",
+      "title": "CopyButton and Toast/InlineFeedback primitives",
+      "files": [
+        "src/ui/primitives/CopyButton.tsx",
+        "src/ui/primitives/InlineFeedback.tsx",
+        "src/ui/Toast.tsx"
+      ],
+      "test_files": [
+        "src/ui/primitives/CopyButton.test.tsx",
+        "src/ui/Toast.test.tsx"
+      ],
+      "acceptance": [
+        "Add `CopyButton` and `Toast` (controlled `message` + `variant`)."
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] Own CopyButton + Toast/InlineFeedback primitives only. Your acceptance is Story Step 2 (verbatim). Agent AC \"Each swatch exposes copy control (`data-testid=\\\"copy-hex\\\"`)\" is owned by component c (Swatch mounts your button). You implement CopyButton with `data-testid=\"copy-hex\"`, Lucide outlined Copy (or text \"Copy\"), min 32px target. Toast is controlled `message` + `variant` ('success'|'error'); top-right positioning + tokens. Success/failure toast *paths* and ColorPalette RTL are INTEGRATOR.",
+        "[Story Step 2] Add `CopyButton` and `Toast` (controlled `message` + `variant`).",
+        "[Story Design Tokens] Success toast bg `#4CAF50` or surface with success text; error `#F44336`; toast elevation 8; toast 16px from top/right; ~2s dismiss (prop or CSS — controlled host may own timer); typography 14px toast text; Icons: Lucide `Copy` outlined on button; Touch: CopyButton min 32px.",
+        "[Story User Journey] Load: Copy buttons visible (Lucide outlined copy icon or text \"Copy\"); Render: Toast host ready (portal/fixed top-right); Responsive: Toast top-right on desktop; button ≥32px target.",
+        "[Story System messages] Success toast text shape `Copied #RRGGBB`; Error toast message e.g. `Could not copy to clipboard` — you render whatever `message` string the host passes; do not hard-wire clipboard.",
+        "[Story Quality] ESLint 0; coverage on button + toast; no secrets; tests pass.",
+        "[Story OUT] ❌ do NOT call navigator/clipboard/copyHex; ❌ do NOT edit Swatch/SwatchBar/ColorPalette; ❌ copy history; ❌ copy name.",
+        "[docs/requirements.md Feature Copy Hex] User receives clear feedback that copy succeeded — you provide Toast UI; host shows it.",
+        "[docs/requirements.md Accessibility] Basic keyboard access to copy — CopyButton must be a real `<button>` focusable/activatable by keyboard.",
+        "[ui-ux-spec design_tokens] success `#4CAF50`; error `#F44336`; elevation 8; touch_targets.desktop_min 32px; icons Lucide outlined.",
+        "[ui-ux-spec] toast.position top_right; error_display toast_top_right; success_feedback toast_copied_hex; notifications: Toast; component_map swatches include CopyButton.",
+        "[ui-ux-spec a11y] focus_states; keyboard_nav; aria_labels required — CopyButton needs accessible name (e.g. aria-label \"Copy hex\").",
+        "[01-patterns §2 Primitive Catalogue] `CopyButton` at `src/ui/primitives/CopyButton.tsx` — accessible button for copy affordance; NOT allowed: calling domain generators / clipboard ports. `Toast` / `InlineFeedback` at `src/ui/primitives/InlineFeedback.tsx` — brief copy success/error message; NOT allowed: persisting state server-side. Story also lists `src/ui/Toast.tsx` — implement Toast there (may re-export/wrap InlineFeedback); keep shared presentational logic in primitives.",
+        "[01-patterns §1.2] PascalCase components; co-located `*.test.tsx`.",
+        "[01-patterns §4.2] Vitest + RTL: assert CopyButton testid, min size, click calls onClick; Toast shows message + variant styles when message set; hidden/empty when no message.",
+        "[01-patterns §4.3] Coverage ≥85% on owned files.",
+        "[01-patterns §6] Own only CopyButton, InlineFeedback, Toast (+ tests). Do not edit Swatch, SwatchBar, ColorPalette, application/*, infrastructure/*.",
+        "[Sibling c] Swatch will import `./CopyButton` (or `../primitives/CopyButton`). Export `CopyButton` + props `{ onClick?: () => void; className?: string; 'aria-label'?: string }`. Include `data-testid=\"copy-hex\"`.",
+        "[Sibling Toast API] Export controlled Toast: `{ message: string | null; variant?: 'success' | 'error'; className?: string }` (or equivalent). Position fixed top-right 16px. INTEGRATOR owns show/hide state + ~2s dismiss.",
+        "[INTEGRATOR] Owns ColorPalette toast state, success/error paths, mock-clipboard RTL, optional onCopy callback, inject browserClipboard."
+      ],
+      "patterns": [
+        "Primitives: CopyButton + InlineFeedback/Toast (01-patterns §2)",
+        "CopyButton: data-testid=\"copy-hex\"; Lucide Copy outlined; min 32px; aria-label",
+        "Toast: controlled message + variant; fixed top-right 16px; tokens success/error/elevation 8; 14px text",
+        "No clipboard/domain calls inside primitives",
+        "Vitest+RTL AAA; coverage ≥85%"
+      ],
+      "context_files": [
+        "src/ui/primitives/Swatch.tsx",
+        "docs/ui-ux/ui-ux-spec.md",
+        "docs/architecture/design/01-patterns-and-standards-greenfield.md"
+      ]
+    },
+    {
+      "id": "c",
+      "title": "Wire CopyButton through Swatch and SwatchBar",
+      "files": [
+        "src/ui/primitives/Swatch.tsx",
+        "src/ui/SwatchBar.tsx"
+      ],
+      "test_files": [
+        "src/ui/primitives/Swatch.test.tsx",
+        "src/ui/SwatchBar.test.tsx"
+      ],
+      "acceptance": [
+        "Each swatch has a clear copy action.",
+        "Each swatch exposes copy control (`data-testid=\"copy-hex\"`)",
+        "Hex text remains visible regardless of copy outcome"
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] Extend existing Swatch/SwatchBar from 4.2. Swatch: when `onCopy` provided, render CopyButton that invokes `onCopy` on activate; always keep name+hex visible. SwatchBar: accept `onCopy?: (hex: string) => void` and pass `() => onCopy?.(item.hex)` into each Swatch (per patterns DO example). Agent ACs for port/copyHex are component a; Toast primitives are b; ColorPalette wiring + success/failure toast paths + mock-clipboard component tests are INTEGRATOR.",
+        "[Story Step 3] Extend `Swatch` with `onCopy?: () => void` rendering CopyButton.",
+        "[Story User AC] Each swatch has a clear copy action — mount CopyButton per swatch when onCopy wired.",
+        "[Story User Journey] Entry: swatch bar with name + hex; Load: copy buttons visible per swatch; Empty/error: hex still selectable visually after copy fail (you never hide hex).",
+        "[Story QA] What does NOT change: palette colors/names unchanged by copy (presentational — no color mutation).",
+        "[Story RBAC] palette:copy-hex — CopyButton always available; no auth UI; browser may deny later (INTEGRATOR toast).",
+        "[Story Quality] ESLint 0; update Swatch/SwatchBar tests; coverage; tests pass.",
+        "[Story OUT] ❌ do NOT implement ClipboardPort/copyHex/Toast host state; ❌ do NOT edit ColorPalette; ❌ copy name/history.",
+        "[docs/requirements.md Feature Copy Hex] Each swatch provides a copy action for its hex.",
+        "[docs/requirements.md SC-5/FC-2] Name + hex remain on every swatch — copy UI must not remove them.",
+        "[docs/requirements.md Risks] Show hex for manual copy when clipboard blocked — hex stays visible.",
+        "[ui-ux-spec component_map] SwatchBar > Swatch > CopyButton.",
+        "[01-patterns §2] Swatch presentational — clipboard side effects only via `onCopy` prop (no navigator). SwatchBar composite maps DTOs to Swatch and forwards onCopy.",
+        "[01-patterns §2 DO] `onCopy={() => onCopy(s.hex)}` pattern in SwatchBar.",
+        "[01-patterns §3.6] SwatchBar items remain `{ hex, name, index }[]`; add optional `onCopy?: (hex: string) => void` on SwatchBarProps.",
+        "[01-patterns §4.2] Unit/RTL: with onCopy, each swatch has `copy-hex`; click fires callback with hex; without onCopy, no crash (button optional/absent per existing stub).",
+        "[01-patterns §6] Own only Swatch.tsx + SwatchBar.tsx (+ their tests). Do not edit ColorPalette, CopyButton source (import sibling), application/*, Toast.",
+        "[Prerequisite 4.2] Preserve chip + name + hex + data-testid=\"swatch\" + list roles; only add copy affordance wiring.",
+        "[Sibling CopyButton] Import from `./primitives/CopyButton` (Swatch) / path from SwatchBar via Swatch. If missing in parallel, code against `{ onClick }` + `data-testid=\"copy-hex\"`; mock CopyButton in unit tests if needed.",
+        "[INTEGRATOR — reserved `src/ui/ColorPalette.tsx`, `src/ui/ColorPalette.test.tsx`] Owns these Agent ACs verbatim — workers never edit those files: Successful copy puts the exact displayed hex on the clipboard (wire displayed hex → copyHex); A success toast appears (top-right) including the copied hex; If copy fails (permission/API), an error toast appears and the hex remains visible; Repeating copy on the same swatch still works; No login required; Success path shows toast containing the hex; Failure path shows error toast; component does not crash; Component test with mock clipboard resolves/rejects.",
+        "[INTEGRATOR Step 4] ColorPalette provides browserClipboard (injectable override for tests) + handleCopy try/catch showToast success `Copied ${hex}` / error `Could not copy to clipboard`; call optional `onCopy?.(hex)`. Pass onCopy into SwatchBar.",
+        "[INTEGRATOR Step 5] RTL tests with mock port — story Tests `shows success toast after copy`; also reject path → error toast; assert hex still visible; clipboard text equals displayed hex via mock.",
+        "[INTEGRATOR refs] docs/requirements.md SC-6; Feature Copy Hex; ui-ux toast_top_right / toast_copied_hex; 01-patterns §3.2/§3.3 catch in UI; §3.6 ColorPaletteProps.onCopy; §4.2 inject fake clipboard; §6 ColorPalette thin composition root (shared); Secure Context recommended note only — no auth gate.",
+        "[INTEGRATOR Quality/OUT] ESLint 0; full suite; coverage; Evidence: test output + optional screenshot; ❌ 5.2 polish; ❌ copy history; ❌ copy name."
+      ],
+      "patterns": [
+        "Swatch presentational: render CopyButton only via onCopy prop (01-patterns §2)",
+        "SwatchBar forwards onCopy(hex) per item (patterns DO example)",
+        "Hex + name always visible — never hide on copy",
+        "Preserve 4.2 swatch/list testids and a11y roles",
+        "Vitest+RTL: copy-hex present when onCopy set; callback fires; coverage ≥85%"
+      ],
+      "context_files": [
+        "src/ui/primitives/CopyButton.tsx",
+        "src/ui/ColorPalette.tsx",
+        "src/ui/primitives/Swatch.test.tsx",
+        "src/ui/SwatchBar.test.tsx",
+        "docs/plans/stories/epic-4-story-4.2-SwatchBar-with-name-and-hex-under-wheel.md"
+      ]
+    }
+  ],
+  "reserved_for_integrator": [
+    "src/ui/ColorPalette.tsx",
+    "src/ui/ColorPalette.test.tsx"
+  ],
+  "reason_if_atomic": null
+}

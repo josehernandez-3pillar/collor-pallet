@@ -1,0 +1,12 @@
+{
+  "task_id": "a",
+  "unit_tests_passed": 8,
+  "unit_tests_total": 8,
+  "acceptance_covered": 7,
+  "acceptance_total": 7,
+  "files_changed": [
+    "src/domain/naming/css-named-colors.ts",
+    "src/domain/naming/nearest-name.ts",
+    "src/domain/naming/nearest-name.test.ts"
+  ]
+}

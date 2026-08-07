@@ -1,0 +1,23 @@
+{
+  "story_id": "5.2",
+  "tests_passed": 253,
+  "tests_total": 253,
+  "coverage_pct": 97.07,
+  "lint_clean": true,
+  "ac_covered": 9,
+  "ac_total": 9,
+  "dod_gates_passed": true,
+  "files_changed": [
+    "tsup.config.ts",
+    "tsup.config.test.ts",
+    "package.json",
+    "src/package-build-contract.test.ts",
+    "src/index.ts",
+    "src/index.test.ts",
+    "README.md",
+    "src/readme-contract.test.ts",
+    "docs/stories-implemented/story-5.2-review.md",
+    "docs/plans/.parallel/story-5.2/integration-done.json",
+    "docs/plans/.parallel/story-5.2/story-5.2-done.json"
+  ]
+}

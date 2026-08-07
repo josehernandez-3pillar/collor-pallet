@@ -1,0 +1,127 @@
+{
+  "story_id": "4.2",
+  "decomposable": true,
+  "components": [
+    {
+      "id": "a",
+      "title": "Swatch presentational primitive",
+      "files": ["src/ui/primitives/Swatch.tsx"],
+      "test_files": ["src/ui/primitives/Swatch.test.tsx"],
+      "acceptance": [
+        "Each swatch has name text + hex text non-empty",
+        "No blank names (fallback `\"Custom\"` only if needed)"
+      ],
+      "reference_requirements": [
+        "[Story Step 1] Implement `Swatch.tsx` (chip div `background: hex`, name, hex text, `data-testid=\"swatch\"`).",
+        "[Story Description] Implement presentational `Swatch` (`hex`, `name`, optional `onCopy` later). Keep primitives internal unless needed — do NOT export Swatch from `src/index.ts`.",
+        "[Story Design Tokens] Chip border `#E0E0E0`; name text `#212121`; hex `#757575`; surface `#FFFFFF`; spacing 8px inside swatch stack; typography name 14px weight 500; hex 12–14px; chip size ~48–64px square (low density); Icons: none required until CopyButton (5.1).",
+        "[Story User Journey Render] Chip + name + hex stacked per item.",
+        "[Story User Journey Empty/error] If `name` prop is empty/whitespace, render fallback `\"Custom\"` (non-empty) rather than blank.",
+        "[Story QA] Hex text matches `/^#[0-9A-Fa-f]{6}$/` when given normalized hex; name `trim().length > 0` after fallback.",
+        "[Story Quality] ESLint 0; coverage on Swatch; tests pass.",
+        "[Story OUT] ❌ Copy button / toast (5.1); ❌ do NOT wire ColorPalette, SwatchBar, or index.ts; ❌ Drag-reorder.",
+        "[docs/requirements.md SC-5] Each swatch shows color name and hex — you own the presentational chip that displays both.",
+        "[docs/requirements.md FC-2] Missing name or hex under swatches is unacceptable — never render blank name or blank hex text.",
+        "[docs/requirements.md Feature Swatch Bar] Each swatch shows a filled color sample, nearest CSS/common color name, and `#RRGGBB` (you render sample + name + hex from props; naming resolution is NOT yours).",
+        "[docs/requirements.md Roles] palette:view — always shown; no auth UI.",
+        "[ui-ux-spec design_tokens] surface `#FFFFFF`, text `#212121`, text_muted `#757575`, border `#E0E0E0`; density low; typography scale includes 12/14.",
+        "[ui-ux-spec component_map] swatches: SwatchBar > Swatch > CopyButton — you own Swatch only; no CopyButton in 4.2.",
+        "[ui-ux-spec a11y] color_contrast 4.5:1 for name/hex text on surface.",
+        "[01-patterns §2 Primitive Catalogue] `Swatch` at `src/ui/primitives/Swatch.tsx` — Color chip + optional name/hex slots; presentational. NOT allowed: Harmony math, clipboard side effects without props.",
+        "[01-patterns §1.2] PascalCase `Swatch.tsx`; co-located `Swatch.test.tsx`.",
+        "[01-patterns §3.6] Props align with SwatchDto fields you display: `hex: string`, `name: string`; optional `onCopy?: () => void` stub unused until 5.1 (do not call clipboard).",
+        "[01-patterns §4.2] Vitest + Testing Library AAA: assert `data-testid=\"swatch\"`, visible name, visible hex, chip background uses hex.",
+        "[01-patterns §4.3] Coverage ≥85% on Swatch.tsx.",
+        "[01-patterns §6 Boundary Map] Own only `src/ui/primitives/Swatch.tsx` (+ test). Do not edit SwatchBar, ColorPalette, PalettePreview, or index.ts.",
+        "[01-patterns §7] New shared visuals land in primitives/; Hex outputs display as valid `#RRGGBB`; no hardcoded credentials.",
+        "[Prerequisite 4.1] Names come from props — do not import or call `resolveColorName` / `nearestName`.",
+        "[Sibling contract — SwatchBar] Component b imports `./primitives/Swatch` (or `../primitives/Swatch` from SwatchBar). Export `Swatch` + typed props. Suggested: `{ hex: string; name: string; onCopy?: () => void; className?: string }`. If name empty after trim → display `\"Custom\"`.",
+        "[INTEGRATOR — reserved ColorPalette / index / PalettePreview] Owns DOM order, wiring resolveColorName, onPaletteChange with filled names, dropping PalettePreview, ColorPalette RTL tests (size 5 → 5 swatches), and any public exports. You do not touch those files."
+      ],
+      "patterns": [
+        "Primitive catalogue: presentational Swatch only — no harmony/clipboard (01-patterns §2)",
+        "Tokens: border `#E0E0E0`; name `#212121` 14px/500; hex `#757575` 12–14px; chip ~48–64px; internal stack gap 8px",
+        "data-testid=\"swatch\"; chip background = hex prop",
+        "Empty name → fallback \"Custom\" (story empty/error + AC)",
+        "Vitest+RTL AAA co-located Swatch.test.tsx; coverage ≥85%",
+        "No CopyButton / toast (OUT 5.1)"
+      ],
+      "context_files": [
+        "src/ui/ColorPalette.tsx",
+        "src/ui/PalettePreview.tsx"
+      ]
+    },
+    {
+      "id": "b",
+      "title": "SwatchBar composite list",
+      "files": ["src/ui/SwatchBar.tsx"],
+      "test_files": ["src/ui/SwatchBar.test.tsx"],
+      "acceptance": [
+        "`Swatch` + `SwatchBar` exist per patterns paths"
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] Own `SwatchBar` composite at `src/ui/SwatchBar.tsx`. Sibling a owns `src/ui/primitives/Swatch.tsx`. Together they satisfy Agent AC \"`Swatch` + `SwatchBar` exist per patterns paths\". You create SwatchBar only; import Swatch — do not edit Swatch.tsx.",
+        "[Story Step 2] Implement `SwatchBar.tsx` (`role=\"list\"`, items `role=\"listitem\"`).",
+        "[Story Description] `SwatchBar` takes `items: { hex, name, index }[]`. Maps to `Swatch` primitives.",
+        "[Story Design Tokens] 16px between swatches; bar margin-top 24px (apply on bar container); low-density horizontal wrap.",
+        "[Story User AC] A swatch bar appears below the color wheel (layout order is INTEGRATOR); bar shows exactly as many swatches as items.length (pass N items → N swatches); Copy buttons optional/absent in 4.2.",
+        "[Story User Journey Render] Horizontal (wrapping) swatches; low-density gaps.",
+        "[Story User Journey Responsive] Bar wraps within ~560px column; chips remain readable.",
+        "[Story RBAC] palette:view → SwatchBar always shown; single actor; no auth.",
+        "[Story System] Empty palette array → render empty bar (length 0).",
+        "[Story QA] What does NOT change: clipboard not written.",
+        "[Story Quality] ESLint 0; coverage on SwatchBar; a11y list roles; tests pass.",
+        "[Story OUT] ❌ Copy button / toast (5.1); ❌ npm publish polish; ❌ Drag-reorder; ❌ do NOT edit ColorPalette, index.ts, or PalettePreview.",
+        "[docs/requirements.md SC-4] Swatch bar appears under the color wheel — you provide the bar component; DOM placement under wheel/controls is INTEGRATOR.",
+        "[docs/requirements.md SC-5 / FC-2] Each item renders via Swatch with name+hex; do not drop items; do not omit name/hex props.",
+        "[docs/requirements.md FC-1] Size N → exactly N swatches when given N items (unit: items.length === swatch count).",
+        "[docs/requirements.md Feature Swatch Bar] Bar of palette colors; names update when items prop changes (controlled presentational).",
+        "[docs/requirements.md Roles] palette:view always; unauthenticated User.",
+        "[ui-ux-spec responsive_behavior] color_palette stack `[wheel, controls, swatch_bar]` — layout INTEGRATOR; `swatch_bar: horizontal_wrap` — you implement wrap.",
+        "[ui-ux-spec component_map] SwatchBar > Swatch; content max_width_centered_560.",
+        "[ui-ux-spec patterns] layout_contract: wheel_above_swatch_bar — placement INTEGRATOR.",
+        "[ui-ux-spec a11y] aria_labels/keyboard where applicable; list semantics via role=list / listitem.",
+        "[01-patterns §2 Feature composites] `SwatchBar` under `src/ui/` maps swatch DTOs to `Swatch` primitives — see DO example with role=\"list\".",
+        "[01-patterns §1.2] PascalCase SwatchBar.tsx; co-located SwatchBar.test.tsx.",
+        "[01-patterns §3.6] Items shape matches SwatchDto: `{ hex: string; name: string; index: number }[]`.",
+        "[01-patterns §4.2] Vitest+RTL: N items → N `getAllByTestId('swatch')` / N listitems; each shows name+hex.",
+        "[01-patterns §4.3] Coverage ≥85% on SwatchBar.tsx.",
+        "[01-patterns §6 Boundary Map] Own only `src/ui/SwatchBar.tsx` (+ test). Do not edit ColorPalette, primitives/Swatch (sibling), PalettePreview, or index.ts.",
+        "[01-patterns §7] Swatch bar remains below wheel (placement INTEGRATOR); coverage ≥85%.",
+        "[01-patterns §8] Composite + Primitives pattern.",
+        "[Prerequisite 3.2] ColorPalette currently uses PalettePreview — INTEGRATOR replaces with SwatchBar; do not edit ColorPalette.",
+        "[Prerequisite 4.1] Do not reimplement naming — names arrive on items; INTEGRATOR calls resolveColorName.",
+        "[Sibling Swatch] Import `./primitives/Swatch`. If missing in parallel, code against `{ hex, name, onCopy? }`; mock Swatch in unit tests if needed. Pass each item’s hex+name; key stably (prefer `index` or `${index}-${hex}` — avoid key={hex} alone if duplicates possible).",
+        "[Sibling export] Export `SwatchBar` + props type for integrator. Suggested: `{ items: { hex: string; name: string; index: number }[]; className?: string }` — no onCopy wiring required in 4.2.",
+        "[INTEGRATOR — reserved `src/ui/ColorPalette.tsx`, `src/ui/ColorPalette.test.tsx`, `src/index.ts`, `src/ui/PalettePreview.tsx`, `src/ui/PalettePreview.test.tsx` owns these Agent ACs verbatim — workers never edit those files]: DOM order: wheel, then controls, then swatch bar; `getAllByTestId('swatch')` length equals selected size; `onPaletteChange` emits `{ hex, name, index }[]` with names filled; Tests for size 5 → 5 swatches with hex pattern.",
+        "[INTEGRATOR Step 3] Wire ColorPalette: `const swatches = useMemo(() => colors.map((c, index) => ({ hex: c.toHex(), name: resolveColorName(c.toHex()), index })), [colors]);` render `<SwatchBar items={swatches} />` below controls. On resolve failure use name `\"Custom\"` (non-empty).",
+        "[INTEGRATOR Step 4] Drop duplicate PalettePreview usage (prefer single bar as source of truth — delete or stop rendering preview to avoid duplication).",
+        "[INTEGRATOR Step 5] Component tests + manual demo: story Tests block `renders named swatches under the wheel for size 4`; also size 5 → 5 with hex pattern; update existing onPaletteChange tests from empty name to filled names; manual order wheel → controls → bar; resize 2 and 5.",
+        "[INTEGRATOR refs] docs/requirements.md SC-4/SC-5/FC-1/FC-2; Feature Swatch Bar under wheel; ui-ux stack wheel/controls/swatch_bar; 01-patterns §3.6 SwatchDto + onPaletteChange; §6 ColorPalette thin composition root + shared index.ts; §3.4 silent logging default; Context stories 3.2 (preserve wheel/controls/state/generatePalette) + 4.1 (call resolveColorName only — do not edit naming modules); Export public types if useful (SwatchDto already on ColorPalette — keep primitives internal).",
+        "[INTEGRATOR Quality/OUT] ESLint 0; all ColorPalette tests pass; coverage; ❌ Copy/toast 5.1; ❌ drag-reorder; ❌ do not reimplement nearestName."
+      ],
+      "patterns": [
+        "Composite SwatchBar maps SwatchDto[] → Swatch (01-patterns §2 / §8)",
+        "a11y: role=\"list\" on bar; role=\"listitem\" per item (story Step 2)",
+        "Tokens: 16px gap between swatches; margin-top 24px; horizontal_wrap",
+        "Vitest+RTL: N items → N data-testid=\"swatch\"; coverage ≥85%",
+        "Import sibling Swatch only — no resolveColorName / generatePalette inside SwatchBar",
+        "No CopyButton / clipboard (OUT 5.1)"
+      ],
+      "context_files": [
+        "src/ui/ColorPalette.tsx",
+        "src/ui/PalettePreview.tsx",
+        "src/ui/primitives/Swatch.tsx",
+        "src/application/resolve-color-name.ts"
+      ]
+    }
+  ],
+  "reserved_for_integrator": [
+    "src/ui/ColorPalette.tsx",
+    "src/ui/ColorPalette.test.tsx",
+    "src/index.ts",
+    "src/ui/PalettePreview.tsx",
+    "src/ui/PalettePreview.test.tsx"
+  ],
+  "reason_if_atomic": null
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "c",
+  "unit_tests_passed": 11,
+  "unit_tests_total": 11,
+  "acceptance_covered": 2,
+  "acceptance_total": 2,
+  "files_changed": [
+    "src/domain/harmony/triadic.ts",
+    "src/domain/harmony/triadic.test.ts"
+  ]
+}

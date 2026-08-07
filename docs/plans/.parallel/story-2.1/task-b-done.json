@@ -1,0 +1,11 @@
+{
+  "task_id": "b",
+  "unit_tests_passed": 9,
+  "unit_tests_total": 9,
+  "acceptance_covered": 1,
+  "acceptance_total": 1,
+  "files_changed": [
+    "src/domain/palette-size.ts",
+    "src/domain/palette-size.test.ts"
+  ]
+}

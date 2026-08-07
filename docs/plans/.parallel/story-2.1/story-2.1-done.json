@@ -1,0 +1,17 @@
+{
+  "story_id": "2.1",
+  "tests_passed": 27,
+  "tests_total": 27,
+  "coverage_pct": 90.52,
+  "lint_clean": true,
+  "ac_covered": 9,
+  "ac_total": 9,
+  "dod_gates_passed": true,
+  "files_changed": [
+    "src/domain/color.ts",
+    "src/domain/color.test.ts",
+    "src/domain/palette-size.ts",
+    "src/domain/palette-size.test.ts",
+    "docs/stories-implemented/story-2.1-review.md"
+  ]
+}

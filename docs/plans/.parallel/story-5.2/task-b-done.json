@@ -1,0 +1,11 @@
+{
+  "task_id": "b",
+  "unit_tests_passed": 9,
+  "unit_tests_total": 9,
+  "acceptance_covered": 4,
+  "acceptance_total": 4,
+  "files_changed": [
+    "package.json",
+    "src/package-build-contract.test.ts"
+  ]
+}

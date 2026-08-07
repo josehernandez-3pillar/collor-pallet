@@ -1,0 +1,11 @@
+{
+  "task_id": "c",
+  "unit_tests_passed": 8,
+  "unit_tests_total": 8,
+  "acceptance_covered": 2,
+  "acceptance_total": 2,
+  "files_changed": [
+    "src/index.ts",
+    "src/index.test.ts"
+  ]
+}

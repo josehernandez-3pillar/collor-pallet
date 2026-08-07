@@ -1,0 +1,23 @@
+{
+  "story_id": "3.2",
+  "tests_passed": 169,
+  "tests_total": 169,
+  "coverage_pct": 95,
+  "lint_clean": true,
+  "ac_covered": 8,
+  "ac_total": 8,
+  "dod_gates_passed": true,
+  "files_changed": [
+    "src/ui/primitives/SegmentedControl.tsx",
+    "src/ui/primitives/SegmentedControl.test.tsx",
+    "src/ui/controls/SizeControl.tsx",
+    "src/ui/controls/HarmonyControl.tsx",
+    "src/ui/controls/SizeControl.test.tsx",
+    "src/ui/controls/HarmonyControl.test.tsx",
+    "src/ui/PalettePreview.tsx",
+    "src/ui/PalettePreview.test.tsx",
+    "src/ui/ColorPalette.tsx",
+    "src/ui/ColorPalette.test.tsx",
+    "docs/stories-implemented/story-3.2-review.md"
+  ]
+}

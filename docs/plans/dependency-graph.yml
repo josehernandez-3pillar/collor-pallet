@@ -1,0 +1,231 @@
+version: 1
+generated_by: AIRE_PRODUCT_OWNER
+generated_at: 2026-07-16
+
+team_size: 1
+
+shared_files:
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - tsup.config.ts
+  - vite.config.ts
+  - .eslintrc.cjs
+  - .prettierrc
+  - .gitignore
+  - README.md
+  - src/index.ts
+  - src/ui/ColorPalette.tsx
+
+stories:
+  - id: "1.0"
+    title: Root tooling seed
+    epic: 1
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 1
+    requires: []
+    enables: ["1.1", "2.1"]
+    files_touched:
+      - package.json
+      - package-lock.json
+      - tsconfig.json
+      - tsup.config.ts
+      - vite.config.ts
+      - .eslintrc.cjs
+      - .prettierrc
+      - .gitignore
+      - README.md
+
+  - id: "1.1"
+    title: Demo walking skeleton with stub ColorPalette
+    epic: 1
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 2
+    requires: ["1.0"]
+    enables: ["2.2"]
+    files_touched:
+      - src/index.ts
+      - src/ui/ColorPalette.tsx
+      - demo/index.html
+      - demo/main.tsx
+      - demo/App.tsx
+      - package.json
+
+  - id: "2.1"
+    title: Color and PaletteSize domain
+    epic: 2
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 2
+    requires: ["1.0"]
+    enables: ["2.2", "3.1", "4.1"]
+    files_touched:
+      - src/domain/color.ts
+      - src/domain/color.test.ts
+      - src/domain/palette-size.ts
+      - src/domain/palette-size.test.ts
+
+  - id: "2.2"
+    title: Color wheel base selection UI
+    epic: 2
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 3
+    requires: ["1.1", "2.1"]
+    enables: ["3.2"]
+    files_touched:
+      - src/ui/ColorPalette.tsx
+      - src/ui/ColorWheelBlock.tsx
+      - package.json
+      - src/index.ts
+
+  - id: "3.1"
+    title: Harmony strategies and generatePalette use case
+    epic: 3
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 3
+    requires: ["2.1"]
+    enables: ["3.2"]
+    files_touched:
+      - src/domain/harmony/types.ts
+      - src/domain/harmony/complementary.ts
+      - src/domain/harmony/analogous.ts
+      - src/domain/harmony/triadic.ts
+      - src/domain/harmony/index.ts
+      - src/domain/harmony/harmony.test.ts
+      - src/application/generate-palette.ts
+      - src/application/generate-palette.test.ts
+
+  - id: "4.1"
+    title: CSS nearest color naming
+    epic: 4
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 3
+    requires: ["2.1"]
+    enables: ["4.2"]
+    files_touched:
+      - src/domain/naming/css-named-colors.ts
+      - src/domain/naming/nearest-name.ts
+      - src/domain/naming/nearest-name.test.ts
+      - src/application/resolve-color-name.ts
+      - src/application/resolve-color-name.test.ts
+
+  - id: "3.2"
+    title: Size and harmony controls wired to palette
+    epic: 3
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 4
+    requires: ["2.2", "3.1"]
+    enables: ["4.2"]
+    files_touched:
+      - src/ui/primitives/SegmentedControl.tsx
+      - src/ui/controls/SizeControl.tsx
+      - src/ui/controls/HarmonyControl.tsx
+      - src/ui/ColorPalette.tsx
+      - src/ui/PalettePreview.tsx
+
+  - id: "4.2"
+    title: SwatchBar with name and hex under wheel
+    epic: 4
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 5
+    requires: ["3.2", "4.1"]
+    enables: ["5.1"]
+    files_touched:
+      - src/ui/primitives/Swatch.tsx
+      - src/ui/SwatchBar.tsx
+      - src/ui/ColorPalette.tsx
+      - src/index.ts
+
+  - id: "5.1"
+    title: Copy hex to clipboard with toast feedback
+    epic: 5
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 6
+    requires: ["4.2"]
+    enables: ["5.2"]
+    files_touched:
+      - src/application/ports/clipboard.ts
+      - src/infrastructure/clipboard-browser.ts
+      - src/application/copy-hex.ts
+      - src/application/copy-hex.test.ts
+      - src/ui/primitives/CopyButton.tsx
+      - src/ui/primitives/InlineFeedback.tsx
+      - src/ui/Toast.tsx
+      - src/ui/SwatchBar.tsx
+      - src/ui/primitives/Swatch.tsx
+      - src/ui/ColorPalette.tsx
+
+  - id: "5.2"
+    title: Library build export and README
+    epic: 5
+    jira: LOCAL
+    github: null
+    azure_devops: null
+    wave: 7
+    requires: ["5.1"]
+    enables: []
+    files_touched:
+      - tsup.config.ts
+      - package.json
+      - src/index.ts
+      - README.md
+
+waves:
+  - wave: 1
+    stories: ["1.0"]
+    assignments:
+      - dev: 1
+        stories: ["1.0"]
+
+  - wave: 2
+    stories: ["1.1", "2.1"]
+    assignments:
+      - dev: 1
+        stories: ["1.1", "2.1"]
+
+  - wave: 3
+    stories: ["2.2", "3.1", "4.1"]
+    assignments:
+      - dev: 1
+        stories: ["2.2", "3.1", "4.1"]
+
+  - wave: 4
+    stories: ["3.2"]
+    assignments:
+      - dev: 1
+        stories: ["3.2"]
+
+  - wave: 5
+    stories: ["4.2"]
+    assignments:
+      - dev: 1
+        stories: ["4.2"]
+
+  - wave: 6
+    stories: ["5.1"]
+    assignments:
+      - dev: 1
+        stories: ["5.1"]
+
+  - wave: 7
+    stories: ["5.2"]
+    assignments:
+      - dev: 1
+        stories: ["5.2"]

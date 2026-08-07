@@ -1,0 +1,12 @@
+{
+  "task_id": "a",
+  "unit_tests_passed": 8,
+  "unit_tests_total": 8,
+  "acceptance_covered": 1,
+  "acceptance_total": 1,
+  "files_changed": [
+    "src/ui/primitives/SegmentedControl.tsx",
+    "src/ui/primitives/SegmentedControl.test.tsx",
+    "docs/plans/.parallel/story-3.2/task-a-done.json"
+  ]
+}

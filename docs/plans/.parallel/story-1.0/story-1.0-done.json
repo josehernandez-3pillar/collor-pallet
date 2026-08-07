@@ -1,0 +1,22 @@
+{
+  "story_id": "1.0",
+  "tests_passed": 0,
+  "tests_total": 0,
+  "coverage_pct": null,
+  "lint_clean": true,
+  "ac_covered": 11,
+  "ac_total": 11,
+  "dod_gates_passed": true,
+  "files_changed": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "tsup.config.ts",
+    "vite.config.ts",
+    ".eslintrc.cjs",
+    ".prettierrc",
+    ".gitignore",
+    "README.md",
+    "docs/stories-implemented/story-1.0-review.md"
+  ]
+}

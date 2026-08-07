@@ -1,0 +1,217 @@
+{
+  "story_id": "5.2",
+  "decomposable": true,
+  "components": [
+    {
+      "id": "a",
+      "title": "Finalize tsup library build config (entry, dts, externals)",
+      "files": ["tsup.config.ts"],
+      "test_files": ["tsup.config.test.ts"],
+      "acceptance": [
+        "Finalize tsup external list and entry",
+        "A production build command completes successfully and writes library output to `dist/` (or configured outDir) — config enables; INTEGRATOR proves exit 0 + artifacts",
+        "`npm run build` exits 0 (config enables build; full verify INTEGRATOR)",
+        "`dist/` contains JS + `.d.ts` for entry (config: dts true + entry src/index.ts; artifact proof INTEGRATOR)",
+        "React remains an external/peer dependency (not bundled into the library incorrectly)",
+        "Demo still runs after build config changes (INTEGRATOR verifies `npm run dev` / demo after merge)"
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] Own only `tsup.config.ts` (+ config unit test). package.json exports/peers, src/index.ts barrel, README are siblings or INTEGRATOR. You prove config: entry `src/index.ts`, `dts: true`, `clean: true`, ESM+CJS formats, external React peers only — do NOT externalize `react-colorful` (ships as runtime dependency). Align output names with story Step 2 (`index.js` / `index.cjs` / `index.d.ts`). End-to-end `npm run build` exit 0 + `ls dist` + demo still runs = INTEGRATOR.",
+        "[Story Step 1] Finalize tsup external list and entry.",
+        "[Story Description] Finalize `tsup.config.ts` (ESM+CJS or ESM-first per ADR; `dts: true`; `external: ['react','react-dom','react/jsx-runtime','react-colorful']` — **note:** if `react-colorful` should ship inside the library, keep it as a runtime `dependency` and do **not** externalize it; externalize only React peers).",
+        "[Story Agent AC] React remains an external/peer dependency (not bundled incorrectly) — enforce via tsup `external` for react/react-dom/react/jsx-runtime only.",
+        "[Story System] Repeat build (idempotent) → Exit 0; fresh dist — use `clean: true` so old artifacts removed.",
+        "[Story System] Missing src/index export → Build/TS fails; no silent empty package — keep entry `src/index.ts` (barrel owned by sibling c).",
+        "[Story QA] What does NOT change: runtime palette behavior from 5.1 — packaging only; do not edit UI/domain.",
+        "[Story OUT] ❌ Actually publishing to npm; ❌ Changing product behavior beyond export surface; ❌ Private registry auth/tokens; ❌ do NOT edit package.json, src/index.ts, or README.",
+        "[Story Quality] ESLint 0 on owned file; tests pass; coverage on config assertions as feasible.",
+        "[docs/requirements.md SC-7] Consumable as React/npm component — library bundler must emit distributable package (you configure tsup; consumability docs/exports are siblings).",
+        "[docs/requirements.md Feature React/npm Embed] Component packaged for consumption as a React library — tsup produces library output.",
+        "[docs/requirements.md Technical Constraints] Distribution = npm package (React component); Color picker = react-colorful (bundled as dep, not external).",
+        "[docs/requirements.md Risks] npm packaging/peer-deps friction — React as peer (externalize); react-colorful as dependency (do not externalize).",
+        "[00-system-architecture Technology Stack] Library bundler tsup — Dual ESM/CJS (or ESM-first) library output with types.",
+        "[00-system-architecture ADR-005] Vite demo + tsup library build — Decision A; finalize tsup side only.",
+        "[00-system-architecture ADR-007] Single package layout `src/` + `demo/` — entry remains `src/index.ts`.",
+        "[00-system-architecture SC-7 coverage] Package exports + peer React + demo — you own bundler externals for peer React.",
+        "[00-system-architecture Error Handling] Build/package missing peer React — Document peer deps (README sibling); fail clearly at install/build — your externals must not bundle React.",
+        "[01-patterns §1.1] Root includes `tsup.config.ts`; public entry via `src/index.ts` (sibling owns barrel).",
+        "[01-patterns §1.5] react, react-dom = peerDependencies — Do not bundle into library; react-colorful = dependencies — Required at runtime for the wheel.",
+        "[01-patterns §3.7 Configuration] package.json peerDependencies for React range (sibling b); you mirror by externalizing React only.",
+        "[01-patterns §6 Boundary Map] Own `tsup.config.ts` (Library build entrypoints). Shared-file note: tsup is cross-concern — only this component edits it for 5.2.",
+        "[01-patterns §6 Shared] `tsup.config.ts` listed shared — workers must not also edit it; siblings own package.json / index / README.",
+        "[01-patterns §7] No hardcoded credentials; do not invent product behavior.",
+        "[Prerequisite 5.1] MVP feature-complete — do not change copy/toast/palette behavior; only build config.",
+        "[Sibling b package.json] Will set main/module/types/exports to `./dist/index.cjs|js|d.ts` — produce those artifact names.",
+        "[Sibling c src/index.ts] Entry file you point at; expand public exports without changing your entry path.",
+        "[INTEGRATOR] Owns Step 5 `npm run build && npm test && npm run lint`; prove dist JS+d.ts exist; repeat-build idempotency; demo still runs; align exports paths with real output if names drift."
+      ],
+      "patterns": [
+        "Configuration: tsup entry src/index.ts; dts:true; clean:true; format esm+cjs (01-patterns §3.7 / ADR-005)",
+        "peerDependencies: externalize react, react-dom, react/jsx-runtime only (01-patterns §1.5)",
+        "Do NOT externalize react-colorful — keep as bundled/runtime dependency",
+        "Vitest: assert config object entry/dts/external/clean/format; coverage ≥85% on testable config surface"
+      ],
+      "context_files": [
+        "package.json",
+        "src/index.ts",
+        "docs/architecture/design/00-system-architecture-greenfield.md",
+        "docs/architecture/design/01-patterns-and-standards-greenfield.md"
+      ]
+    },
+    {
+      "id": "b",
+      "title": "Package entry fields, peers, deps, and files map",
+      "files": ["package.json"],
+      "test_files": ["src/package-build-contract.test.ts"],
+      "acceptance": [
+        "The package entry fields point at the built artifacts",
+        "`package.json` `types`/`exports` valid relative to `dist`",
+        "React listed in `peerDependencies`",
+        "`react-colorful` in `dependencies`"
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] Own only `package.json` (+ package build-contract test). Prefer keep `private: true` but prove consumability via path/`exports`. Set `files: [\"dist\"]`, `exports` map, `main`/`module`/`types`, `sideEffects` if needed; React in peerDependencies; react-colorful in dependencies; no secrets in metadata. tsup config, barrel, README are siblings. Actual `npm run build` + dist listing + demo = INTEGRATOR.",
+        "[Story Step 2] Update package.json with main/module/types/exports/files per story JSON snippet; align names with actual tsup output (agree on index.js/cjs/d.ts with sibling a).",
+        "[Story Description] Update `package.json`: `files: [\"dist\"]`, `exports` map, `sideEffects` if needed, remove `\"private\": true` only if intentionally publishable (MVP may keep private and still prove build — document either choice; prefer keep `private: true` but prove consumability via path/`exports`).",
+        "[Story User AC] Package entry fields point at the built artifacts.",
+        "[Story Agent AC] `package.json` `types`/`exports` valid relative to `dist`; React listed in `peerDependencies`; `react-colorful` in `dependencies`. (Combined no-secrets AC owned by component d — still put zero secrets in package.json.)",
+        "[Story Tests] Optional package exports contract: parse package.json; expect `pkg.types || pkg.exports?.['.']?.types` truthy (implement this test).",
+        "[Story OUT] ❌ Public npm publish required; ❌ Private registry auth/tokens in repo; ❌ do NOT edit tsup.config.ts, src/index.ts, or README.",
+        "[Story Quality] Contract test passes; no credential fields in package.json (d owns combined secrets AC).",
+        "[docs/requirements.md SC-7] Host React app can import/render — exports/main/module/types must point at dist artifacts.",
+        "[docs/requirements.md Feature React/npm Embed] Packaged for consumption; props API documented in README (sibling d).",
+        "[docs/requirements.md Delivery form] React npm package + demo page.",
+        "[docs/requirements.md NFR Security] No hardcoded credentials — none in package.json metadata/scripts/description.",
+        "[docs/requirements.md Risks] Peer-deps friction — peer-depend on React; document supported versions (README sibling).",
+        "[00-system-architecture] React 18+ peer dependency; react-colorful runtime dep; Supply chain: React as peerDependency.",
+        "[00-system-architecture SC-7] Package exports + peer React + demo.",
+        "[01-patterns §1.5] react/react-dom peerDependencies; react-colorful dependencies; tooling stays devDependencies; No hardcoded secrets.",
+        "[01-patterns §3.7] package.json peerDependencies for React version range; DON'T hardcode API keys/tokens.",
+        "[01-patterns §5 Documentation] README install/peers (sibling); you own package metadata accuracy for peers/deps.",
+        "[01-patterns §6 Shared] package.json is shared cross-concern — only this component edits it for 5.2.",
+        "[01-patterns §7] No hardcoded credentials.",
+        "[Prerequisite 5.1] Do not change product deps beyond packaging fields (react-colorful already present — keep in dependencies).",
+        "[Sibling a tsup] Output paths must match your exports (./dist/index.js, .cjs, .d.ts).",
+        "[INTEGRATOR] Verify exports resolve against real dist after build; demo still runs; no secrets across package+README."
+      ],
+      "patterns": [
+        "Configuration: main/module/types/exports/files map to dist (story Step 2 + 01-patterns §3.7)",
+        "peerDependencies: react + react-dom ^18; dependencies: react-colorful (01-patterns §1.5)",
+        "Prefer private:true; prove consumability via exports (story Description)",
+        "Vitest contract: parse package.json types/exports; no secrets; coverage N/A on JSON — test file must pass"
+      ],
+      "context_files": [
+        "tsup.config.ts",
+        "docs/architecture/design/01-patterns-and-standards-greenfield.md",
+        "docs/requirements.md"
+      ]
+    },
+    {
+      "id": "c",
+      "title": "Public barrel exports via src/index.ts",
+      "files": ["src/index.ts"],
+      "test_files": ["src/index.test.ts"],
+      "acceptance": [
+        "Type declaration files are generated for the public API (barrel must export typed public symbols; dts emit INTEGRATOR)",
+        "Ensure `src/index.ts` exports public API only (no deep experimental paths required)"
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] Own only `src/index.ts` (+ barrel unit test). Export `ColorPalette`, `ColorPaletteProps`, and optionally `generatePalette` / `resolveColorName` / types `HarmonyMode`, `SwatchDto`. Public API only — no deep experimental paths. Do not change ColorPalette behavior. tsup/package/README are siblings. dts generation via build = INTEGRATOR.",
+        "[Story Step 3] Ensure `src/index.ts` exports public API only (no deep experimental paths required).",
+        "[Story Description] Expand `src/index.ts` to export `ColorPalette`, `ColorPaletteProps`, and optionally `generatePalette` / `resolveColorName` / types `HarmonyMode`, `SwatchDto`.",
+        "[Story Agent AC] README usage imports `ColorPalette` (sibling d) — you must export symbol `ColorPalette` from barrel.",
+        "[Story System] Missing src/index export → Build/TS fails — keep ColorPalette exported.",
+        "[Story QA] Runtime palette behavior unchanged — only export surface.",
+        "[Story OUT] ❌ Changing product behavior beyond export surface; ❌ do NOT edit tsup/package.json/README/UI/domain implementations beyond re-exports.",
+        "[Story Quality] Unit test that public symbols export; ESLint 0; coverage on barrel as feasible.",
+        "[docs/requirements.md SC-7] Documented import works — export `ColorPalette` for host import path.",
+        "[docs/requirements.md Feature React/npm Embed] Component props (or equivalent API) allow host apps to render — export `ColorPaletteProps` (+ SwatchDto as needed).",
+        "[docs/requirements.md Quality Gates] Documentation Component usage (import + props) — props types exported here; README sibling documents them.",
+        "[00-system-architecture API Design] Public contract is React component + optional exported pure API `generatePalette` / `resolveColorName`; types SwatchDto, HarmonyMode, ColorPalette props.",
+        "[00-system-architecture Suggested structure] `src/index.ts` # public exports.",
+        "[01-patterns §1.1] `src/index.ts` # Public package exports.",
+        "[01-patterns §3.6 API design] Public API = React props + exported pure functions; typed ColorPaletteProps / SwatchDto — re-export from owning modules; no `any` on public API.",
+        "[01-patterns §5] Public functions get brief JSDoc where exported domain/application APIs are re-exported.",
+        "[01-patterns §6 Boundary Map] Public exports → `src/index.ts` (owning file for this concern).",
+        "[01-patterns §6 Shared] src/index.ts is shared export surface — only this component edits it for 5.2.",
+        "[01-patterns §7] Props/public exports typed; no `any` on public API.",
+        "[Prerequisite 5.1] Feature-complete UI exists — re-export ColorPalette/ColorPaletteProps/SwatchDto from `./ui/ColorPalette`; optionally re-export generatePalette/resolveColorName/HarmonyMode from application/domain (read-only imports).",
+        "[Sibling d README] Will document import `{ ColorPalette }` and props list — export those symbols.",
+        "[INTEGRATOR] Prove `dist` `.d.ts` covers public API after build; do not change barrel unless export gaps found at integrate time (prefer fix in this component first)."
+      ],
+      "patterns": [
+        "Barrel exports: public API only via src/index.ts (01-patterns §1.1 / §6)",
+        "API design: ColorPalette + ColorPaletteProps + optional pure helpers/types (01-patterns §3.6 / 00-arch API)",
+        "No deep experimental paths; typed exports; no any",
+        "Vitest: import from barrel and assert ColorPalette / types present; coverage ≥85% on index.ts"
+      ],
+      "context_files": [
+        "src/ui/ColorPalette.tsx",
+        "src/application/generate-palette.ts",
+        "src/application/resolve-color-name.ts",
+        "src/domain/harmony/types.ts",
+        "docs/architecture/design/01-patterns-and-standards-greenfield.md"
+      ]
+    },
+    {
+      "id": "d",
+      "title": "Consumer README (install, peers, usage, props)",
+      "files": ["README.md"],
+      "test_files": ["src/readme-contract.test.ts"],
+      "acceptance": [
+        "README explains install/peer React, basic usage of `ColorPalette`, and main props",
+        "README includes usage example importing `ColorPalette`",
+        "README props: `defaultHex`, `defaultSize`, `defaultHarmony`, `onPaletteChange`, `onCopy`",
+        "No credentials appear in README or package.json",
+        "No secrets in package metadata/README",
+        "Write README sections: Overview, Install, Peer dependencies, Demo (`npm run dev`), Usage, Props, Scripts, License"
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] Own only `README.md` (+ readme contract test asserting required sections/strings). Rewrite: purpose, install, peers, demo script, usage snippet importing `ColorPalette`, props table (defaultHex, defaultSize, defaultHarmony, onPaletteChange, onCopy), scripts, license stub. You own the combined no-secrets AC: assert README and package.json (read-only) contain no credentials/tokens. Document that React must be provided by host; prefer note private package / path-consumable if private:true. tsup/package/barrel are siblings. Build/demo verification = INTEGRATOR.",
+        "[Story Step 4] Write README sections: Overview, Install, Peer dependencies, Demo (`npm run dev`), Usage, Props, Scripts, License.",
+        "[Story Description] Rewrite README: purpose, install, peers, demo script, usage snippet, props table, license stub.",
+        "[Story User AC] README explains install/peer React, basic usage of ColorPalette, and main props.",
+        "[Story User Journey] Entry/Load/Render: install + peer notes + usage sample with ColorPalette; Empty/error: README still lists prerequisites if build fails.",
+        "[Story Agent AC] README includes usage example importing ColorPalette; README props list those five; No secrets in README.",
+        "[Story QA] README contains import example string matching exported symbol `ColorPalette`.",
+        "[Story Manual] Skim README for accuracy vs actual props — contract test checks prop names; accuracy vs ColorPalette.tsx is your responsibility (read context).",
+        "[Story System] Consumer missing React peer → Documented in README; Secret in README → Fail AC.",
+        "[Story OUT] ❌ Publishing required; ❌ tokens/auth in docs; ❌ do NOT edit tsup/package.json/src/index.ts.",
+        "[Story Quality] Contract test passes; no credentials.",
+        "[docs/requirements.md SC-7] Documented import works in demo/host — README shows import + usage.",
+        "[docs/requirements.md Feature React/npm Embed] Demo or README shows import and basic usage; Component props documented.",
+        "[docs/requirements.md Quality Gates] Documentation: Component usage (import + props) documented — Yes.",
+        "[docs/requirements.md NFR Maintainability] Clear component API — Documented props/events.",
+        "[docs/requirements.md NFR Security] No auth; no secret storage; No hardcoded credentials.",
+        "[docs/requirements.md Assumptions] Demo page + README enough to prove npm/React embed.",
+        "[docs/requirements.md Risks] Peer-deps friction — document supported React versions; Clipboard HTTPS note optional (not 5.2 focus).",
+        "[00-system-architecture] Host App Developer installs package, imports ColorPalette, wires props; peer React 18+; document peer deps.",
+        "[00-system-architecture ColorPalette props] Document defaultHex, defaultSize, defaultHarmony, className (optional), onPaletteChange, onCopy — story AC requires the five listed; include className if documenting full table.",
+        "[00-system-architecture ADR-005/007] Vite demo + single package — document `npm run dev` demo script.",
+        "[01-patterns §3.7 DO] Document defaults in README (defaultHex = #ff0000, defaultSize = 5, defaultHarmony = analogous).",
+        "[01-patterns §3.7 DON'T] Hardcode API keys or tokens.",
+        "[01-patterns §5 Documentation Standards] README: Install, peer deps, basic `<ColorPalette />` example, props table.",
+        "[01-patterns §6 Shared] README.md consumer-facing API docs — only this component edits for 5.2.",
+        "[01-patterns §1.5] No hardcoded secrets in docs.",
+        "[Prerequisite 5.1] Do not claim unfinished features; document copy/onCopy as delivered.",
+        "[Sibling c] Import symbol must be `ColorPalette` from package name / path.",
+        "[Sibling b] Peer React + react-colorful dependency story must match package.json (read context; don't edit package.json).",
+        "[INTEGRATOR] Confirm README vs actual props after barrel finalize; no secrets across README+package; demo script still valid."
+      ],
+      "patterns": [
+        "Documentation: README install, peer deps, ColorPalette example, props table (01-patterns §5)",
+        "Configuration docs: defaults defaultHex/defaultSize/defaultHarmony (01-patterns §3.7)",
+        "No secrets/credentials in README",
+        "Vitest contract: README contains ColorPalette import example + required prop names + peer React mention"
+      ],
+      "context_files": [
+        "src/ui/ColorPalette.tsx",
+        "package.json",
+        "docs/architecture/design/00-system-architecture-greenfield.md",
+        "docs/architecture/design/01-patterns-and-standards-greenfield.md"
+      ]
+    }
+  ],
+  "reserved_for_integrator": [],
+  "reason_if_atomic": null
+}

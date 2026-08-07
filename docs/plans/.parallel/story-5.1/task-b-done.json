@@ -1,0 +1,15 @@
+{
+  "task_id": "b",
+  "unit_tests_passed": 18,
+  "unit_tests_total": 18,
+  "acceptance_covered": 1,
+  "acceptance_total": 1,
+  "files_changed": [
+    "src/ui/primitives/CopyButton.tsx",
+    "src/ui/primitives/CopyButton.test.tsx",
+    "src/ui/primitives/InlineFeedback.tsx",
+    "src/ui/Toast.tsx",
+    "src/ui/Toast.test.tsx",
+    "docs/plans/.parallel/story-5.1/task-b-done.json"
+  ]
+}

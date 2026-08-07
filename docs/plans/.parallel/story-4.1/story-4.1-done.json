@@ -1,0 +1,18 @@
+{
+  "story_id": "4.1",
+  "tests_passed": 130,
+  "tests_total": 130,
+  "coverage_pct": 100,
+  "lint_clean": true,
+  "ac_covered": 7,
+  "ac_total": 7,
+  "dod_gates_passed": true,
+  "files_changed": [
+    "src/domain/naming/css-named-colors.ts",
+    "src/domain/naming/nearest-name.ts",
+    "src/domain/naming/nearest-name.test.ts",
+    "src/application/resolve-color-name.ts",
+    "src/application/resolve-color-name.test.ts",
+    "docs/stories-implemented/story-4.1-review.md"
+  ]
+}

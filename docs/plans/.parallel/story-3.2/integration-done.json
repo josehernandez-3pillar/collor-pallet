@@ -1,0 +1,4 @@
+{
+  "passed": true,
+  "note": "ColorPalette wired with SizeControl, HarmonyControl, PalettePreview; generatePalette + onPaletteChange; DomainError keep-prior; full suite 169/169; coverage 94.88%; lint clean; DoD gates passed"
+}

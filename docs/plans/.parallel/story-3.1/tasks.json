@@ -1,0 +1,178 @@
+{
+  "story_id": "3.1",
+  "decomposable": true,
+  "components": [
+    {
+      "id": "a",
+      "title": "Complementary harmony strategy",
+      "files": ["src/domain/harmony/complementary.ts"],
+      "test_files": ["src/domain/harmony/complementary.test.ts"],
+      "acceptance": [
+        "Complementary, analogous, and triadic modes are supported."
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] You own ONLY the complementary mode portion of the modes-supported AC — implement and unit-test complementaryStrategy; analogous/triadic are siblings; registry/types are integrator.",
+        "[docs/requirements.md SC-3] complementary must follow complementary color-theory relative to base (base + ~180°; fill to N).",
+        "[docs/requirements.md SC-2] complementaryStrategy.generate returns exactly size.value for N∈{2,3,4,5}.",
+        "[docs/requirements.md FC-1] Never return length ≠ N for complementary.",
+        "[docs/requirements.md FC-5] complementary output must follow complementary relationship to base.",
+        "[docs/requirements.md Feature Harmony Mode Selection] complementary is one of the minimum documented modes.",
+        "[00-system-architecture Harmony Generation] complementary: Base + opposite (~180°) plus intermediates to fill size; unit-test constants.",
+        "[00-system-architecture] Palette length === size; index 0 = base.",
+        "[01-patterns §3.1] Export HarmonyStrategy with id: 'complementary' and generate(base, size): Color[]; no caller if/else — you only export the strategy.",
+        "[01-patterns §1.1] domain pure TS — no React/DOM in complementary.ts.",
+        "[01-patterns §4.1] complementary.test.ts AAA; assert length N and base-first hex for sizes 2..5; idempotent repeat; not toBeTruthy().",
+        "[01-patterns §6] Own only complementary.ts (+ test) under harmony/**.",
+        "[01-patterns §7] React-free; `#RRGGBB` outputs; coverage ≥85% on complementary.ts.",
+        "[Story Step 2 — complementary] Implement complementary module; HSL-derived Colors; exactly size.value; base first.",
+        "[Story hue rule] complementary: base + hue+180°; distribute remaining slots along the arc or alternate lightnesses to fill N; document constants in comments + tests.",
+        "[Story Description] Prefer toHsl + hslToRgb + Color.fromHex round-trip; do NOT edit color.ts / types.ts / index.ts / other strategies / generate-palette.* / harmony.test.ts.",
+        "[Story System responses] complementary + size N → N Colors; [0]=base; repeat → same hexes; near-gray still length N.",
+        "[Story Quality/OUT] ESLint clean; no UI; no CSS names; no extra modes.",
+        "[Sibling — types] Integrator owns types.ts (HarmonyMode + HarmonyStrategy). Import from './types'; do not create it.",
+        "[Sibling — export] Export complementaryStrategy for integrator registry.",
+        "[Prerequisite 2.1] Read-only Color + PaletteSize (+ hslToRgb) from domain."
+      ],
+      "patterns": [
+        "Strategy: complementaryStrategy { id:'complementary', generate } (01-patterns §3.1)",
+        "Domain purity: no React/DOM (01-patterns §1.1)",
+        "Invariants: length===size.value; result[0] equals base hex",
+        "Vitest AAA: complementary.test.ts sizes 2..5",
+        "Hue: +180° mod 360; document constants"
+      ],
+      "context_files": [
+        "src/domain/color.ts",
+        "src/domain/palette-size.ts",
+        "docs/plans/stories/epic-3-story-3.1-Harmony-strategies-and-generatePalette-use-case.md"
+      ]
+    },
+    {
+      "id": "b",
+      "title": "Analogous harmony strategy",
+      "files": ["src/domain/harmony/analogous.ts"],
+      "test_files": ["src/domain/harmony/analogous.test.ts"],
+      "acceptance": [
+        "For every mode and every size 2, 3, 4, and 5, the result length equals the requested size."
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] You own analogous length/base/idempotent unit proofs for sizes 2..5; cross-mode registry matrix is integrator (harmony.test.ts). Modes-supported AC owned by component a (you still implement analogous mode). First-color AC owned by component c (you still enforce base-first in analogous).",
+        "[docs/requirements.md SC-2] analogous returns exactly N for N∈{2,3,4,5}.",
+        "[docs/requirements.md SC-3] analogous = base ± ~30° hue steps.",
+        "[docs/requirements.md FC-1] length must equal N.",
+        "[docs/requirements.md FC-5] analogous relationship to base required.",
+        "[00-system-architecture Harmony Generation] analogous: Base ± small hue deltas (e.g. 30°) spaced to fill size.",
+        "[01-patterns §3.1] Export analogousStrategy id:'analogous'; generate(base,size).",
+        "[01-patterns §1.1/§7] Pure domain; coverage ≥85% on analogous.ts.",
+        "[01-patterns §4.1] analogous.test.ts: sizes 2..5 length + base-first + idempotent.",
+        "[01-patterns §6] Own only analogous.ts (+ test).",
+        "[Story Step 2 — analogous] Implement analogous module; exactly size.value; base first.",
+        "[Story hue rule] analogous: base ± ~30° steps to fill N; document constant.",
+        "[Story Description] toHsl/hslToRgb/fromHex; do NOT edit reserved or sibling files.",
+        "[Story System responses] analogous + size 5 → 5 Colors [0]=base; repeat same; near-gray length N.",
+        "[Sibling — types/export] Import types from './types'; export analogousStrategy.",
+        "[Prerequisite 2.1] Read-only Color + PaletteSize."
+      ],
+      "patterns": [
+        "Strategy: analogousStrategy { id:'analogous', generate } (01-patterns §3.1)",
+        "Domain purity: no React/DOM",
+        "Invariants: length===size.value; base first",
+        "Vitest AAA: analogous.test.ts sizes 2..5",
+        "Hue: ±~30° steps; document constant"
+      ],
+      "context_files": [
+        "src/domain/color.ts",
+        "src/domain/palette-size.ts",
+        "docs/plans/stories/epic-3-story-3.1-Harmony-strategies-and-generatePalette-use-case.md"
+      ]
+    },
+    {
+      "id": "c",
+      "title": "Triadic harmony strategy",
+      "files": ["src/domain/harmony/triadic.ts"],
+      "test_files": ["src/domain/harmony/triadic.test.ts"],
+      "acceptance": [
+        "The first color in the result matches the base color’s hex.",
+        "The same inputs produce the same outputs when repeated."
+      ],
+      "reference_requirements": [
+        "[ASSIGNED SLICE] You own base-first + idempotent User ACs as proven for triadic unit tests; also implement triadic length for 2..5 (length AC assigned to b — still enforce length). Cross-mode matrix + unknown-mode are integrator.",
+        "[docs/requirements.md SC-3] triadic = base +120° +240°; for N≠3 distribute extras by mixing/lightness while keeping length N.",
+        "[docs/requirements.md SC-2/FC-1] return exactly size.value.",
+        "[docs/requirements.md FC-5] triadic relationship to base required.",
+        "[00-system-architecture Harmony Generation] triadic: Base + 120° + 240°; size 2/4/5 distribute per documented algorithm.",
+        "[01-patterns §3.1] Export triadicStrategy id:'triadic'; generate(base,size).",
+        "[01-patterns §1.1/§7] Pure domain; coverage ≥85% on triadic.ts.",
+        "[01-patterns §4.1] triadic.test.ts: sizes 2..5 length + base-first + idempotent.",
+        "[01-patterns §6] Own only triadic.ts (+ test).",
+        "[Story Step 2 — triadic] Implement triadic module; exactly size.value; base first.",
+        "[Story hue rule] triadic: +120/+240; N≠3 fill via lightness/mix; document constants.",
+        "[Story Description] toHsl/hslToRgb/fromHex; do NOT edit reserved or sibling files.",
+        "[Story System responses] triadic + N → N Colors [0]=base; repeat same hexes; near-gray length N.",
+        "[Sibling — types/export] Import './types'; export triadicStrategy.",
+        "[Prerequisite 2.1] Read-only Color + PaletteSize."
+      ],
+      "patterns": [
+        "Strategy: triadicStrategy { id:'triadic', generate } (01-patterns §3.1)",
+        "Domain purity: no React/DOM",
+        "Invariants: length===size.value; base first; deterministic",
+        "Vitest AAA: triadic.test.ts sizes 2..5",
+        "Hue: +120°/+240° anchors; document fill for N≠3"
+      ],
+      "context_files": [
+        "src/domain/color.ts",
+        "src/domain/palette-size.ts",
+        "docs/plans/stories/epic-3-story-3.1-Harmony-strategies-and-generatePalette-use-case.md"
+      ]
+    },
+    {
+      "id": "d",
+      "title": "generatePalette application use case",
+      "files": ["src/application/generate-palette.ts"],
+      "test_files": ["src/application/generate-palette.test.ts"],
+      "acceptance": [
+        "`generatePalette` in application layer returns `{ hex: string }[]` or `Color[]` — prefer returning `Color[]` or DTOs without names yet (`SwatchDto` names arrive in 4.x); simplest: `Color[]`",
+        "No `if (mode === …)` chain in callers — registry only",
+        "No UI controls are required in this story."
+      ],
+      "reference_requirements": [
+        "[docs/requirements.md SC-2] generatePalette yields exactly N colors for valid sizeValue 2..5.",
+        "[docs/requirements.md SC-3] accepts HarmonyMode and delegates to domain harmony.",
+        "[docs/requirements.md FC-1] assert length === sizeValue.",
+        "[docs/requirements.md FC-5] mode must flow through to generateHarmony (no ignore).",
+        "[00-system-architecture GeneratePaletteUseCase] Application facade: hex + mode + size → Color[].",
+        "[00-system-architecture Layering] application → domain only; GenUC → Color + Harmony + PaletteSize.",
+        "[01-patterns §1.2] Import domain; never React.",
+        "[01-patterns §3.1] Call generateHarmony only — no mode if/else in generatePalette.",
+        "[01-patterns §3.3] Propagate DomainError / VO throws; do not swallow.",
+        "[01-patterns §4.1] generate-palette.test.ts: happy path, invalid hex, invalid size, unknown mode DomainError, idempotent repeat; prefer real generateHarmony when barrel exists.",
+        "[01-patterns §6] Own generate-palette.ts (+ test).",
+        "[01-patterns §8] Use Case pattern; coverage ≥85% on generate-palette.ts.",
+        "[Story Step 4] export function generatePalette(baseHex, mode, sizeValue): Color[] { const base = Color.fromHex(baseHex); const size = PaletteSize.from(sizeValue); return generateHarmony(mode, base, size); }",
+        "[Story Step 5 — application tests] generate-palette.test.ts as above.",
+        "[Story System responses] invalid hex → Color.fromHex throw; invalid size → PaletteSize.from throw; mode 'nope' → DomainError; valid analogous+5 → 5 Colors [0]=base; repeat → same.",
+        "[Story Agent AC — Tests slice for application] Cover generatePalette path for modes×sizes length + base-first + unknown mode + idempotent (domain matrix also in integrator harmony.test.ts).",
+        "[Story Quality/OUT] ESLint 0; no UI (3.2); no naming (4.1); no SwatchBar (4.2).",
+        "[Sibling — generateHarmony] Integrator owns index.ts exporting generateHarmony; import from '../domain/harmony'; do not create index/types.",
+        "[Prerequisite 2.1] Color.fromHex + PaletteSize.from exist."
+      ],
+      "patterns": [
+        "Use Case: validate via VOs then generateHarmony (arch GenUC)",
+        "No mode if/else — registry only (01-patterns §3.1)",
+        "Propagate DomainError; do not catch (01-patterns §3.3)",
+        "Vitest AAA: generate-palette.test.ts",
+        "Layering: application → domain; zero React"
+      ],
+      "context_files": [
+        "src/domain/color.ts",
+        "src/domain/palette-size.ts",
+        "docs/plans/stories/epic-3-story-3.1-Harmony-strategies-and-generatePalette-use-case.md"
+      ]
+    }
+  ],
+  "reserved_for_integrator": [
+    "src/domain/harmony/types.ts",
+    "src/domain/harmony/index.ts",
+    "src/domain/harmony/harmony.test.ts"
+  ],
+  "reason_if_atomic": null
+}
